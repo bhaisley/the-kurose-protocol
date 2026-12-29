@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07121F">
+<meta name="description" content="A rescue machine is about to crush the train it was sent to save. Deploy to Shiba, Shinjuku and Minato Mirai in a transforming mech.">
+<title>The Kurose Protocol</title>
+<link rel="icon" type="image/png" href="index.icon.png">
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+<link rel="preload" href="dispatch.webp" as="image" type="image/webp">
+<link rel="preload" href="wordmark.svg" as="image" type="image/svg+xml">
+<link rel="preload" href="Oxanium.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Readout;src:url("IBMPlexMono-SemiBold.ttf") format("truetype");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:Station;src:url('Oxanium.ttf') format('truetype');font-weight:300 800;font-display:swap}
+:root{color-scheme:dark;--u:min(.0625vw,.111111vh);--ice:#75E3FF;--ember:#FF602F;--page:#07121F;--dim:#c5d7e9}
+*{box-sizing:border-box}
+body,html{width:100%;height:100%;margin:0;background:var(--page);color:#F5F3E9;overflow:hidden;user-select:none;-webkit-user-select:none}
+body{display:grid;place-items:center;font-family:Station,system-ui,sans-serif;font-weight:600}
+canvas{display:block;width:min(100vw,177.77778vh);height:min(56.25vw,100vh);outline:none;touch-action:none;object-fit:contain}
+#status{position:fixed;inset:0;display:grid;align-items:center;overflow:hidden;transition:opacity .32s ease-in}
+#status::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07121F 1%,#10243Ae8 23%,#10243A00 67%),linear-gradient(0deg,#07121Fdd,transparent 56%),url('dispatch.webp') center/cover no-repeat}
+#sheet{position:relative;width:100%;height:100%;padding:6vh 5vw;display:flex;flex-direction:column;justify-content:space-between}
+header,footer,.info{display:flex;align-items:center;gap:1em;text-transform:uppercase;font-size:clamp(13px,1.06vw,20px);letter-spacing:.07em}
+header>img{width:clamp(36px,4.44vw,86px)}
+h1{width:min(48vw,83vh);margin:0 0 min(5vw,8vh) -1.3vw}
+h1>img{display:block;width:100%;height:auto}
+header{font-size:clamp(12px,1.03vw,22px);font-weight:720}
+#phase,#percent,footer{font-family:Readout,monospace}
+#percent{font-size:.96em}
+#rail{mask-image:repeating-linear-gradient(90deg,#000 0 3.33%,transparent 3.33% 3.7%)}
+#phase::before{content:"";display:inline-block;width:.46em;height:.78em;background:var(--ember);transform:skew(-17deg);margin-right:.69em}
+body{font-weight:700}
+.link{width:min(37vw,65vh);min-width:min(300px,89vw)}
+.info{justify-content:space-between;line-height:1.3;margin-bottom:.82em}
+#percent{color:var(--ice);font-variant-numeric:tabular-nums}
+#rail{height:5px;background:#46637590;position:relative;overflow:hidden;transform:skew(-18deg)}
+#bar{position:absolute;inset:0;background:var(--ice);transform-origin:left;transform:scaleX(0);transition:transform .16s ease-out}
+#rail::after{content:"";position:absolute;width:45%;height:100%;background:linear-gradient(90deg,transparent,#fff,transparent);animation:ping 1.25s linear infinite}
+@keyframes ping{from{transform:translateX(-105%)}to{transform:translateX(235%)}}
+@media(prefers-reduced-motion:reduce){#status,#bar{transition:none}#rail::after{animation:none;background:none}}
+footer{flex-wrap:wrap;color:#d2e2f5;letter-spacing:.035em;gap:.84em}
+footer>b{font-weight:inherit;font-size:.9em;letter-spacing:.13em;color:var(--ember);margin-right:.45em}
+footer>i{display:block;width:3vw;height:1px;background:#aac0d3}
+#fault{max-width:34em;font-size:clamp(16px,1.42vw,22px);line-height:1.36}
+#fault p{margin:.65em 0}
+#fault button{font:inherit;border:0;color:var(--page);background:var(--ember);padding:.5em 1.15em;cursor:pointer}
+#hint{position:fixed;top:1rem;right:1rem;background:var(--page);padding:.65em 1em;max-width:85vw}
+#hint:empty{display:none}
+noscript{position:fixed;inset:auto 5vw 2vh;font-size:1.12rem;background:var(--page)}
+@media(max-aspect-ratio:1/1){
+ #status::before{background:linear-gradient(0deg,#07121F 1%,#10243Ae0 28%,#10243A24 76%),url('dispatch.webp') 66% center/cover no-repeat}
+ #sheet{justify-content:flex-end;gap:8vh}
+ header{position:absolute;top:5vh;text-shadow:0 1px 8px #000}
+ h1{width:86vw}
+ .link{width:100%}
+ footer{font-size:11px;row-gap:.4em}
+}
+@media(max-height:430px){#sheet{padding-block:4vh}header,.info,footer{font-size:11px}header>img{width:30px}}
+
+header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice);white-space:pre}
+.jp{display:none}
+@media(min-aspect-ratio:1/1){
+ #status{width:min(100vw,177.77778vh);height:min(56.25vw,100vh);margin:auto}
+ #status::before{background:
+ linear-gradient(#040e1d99 0,#07102270 6%,#06102300 16.2%),
+ linear-gradient(#03112000 70.1%,#07112175 80.5%,#040d1be7),
+ linear-gradient(90deg,#040e18fe 0,#061427fb 26.2%,#07192bcc 43.2%,#06152300 77.06%),
+ url('dispatch.webp') calc(404 * var(--u)) calc(-11 * var(--u))/102.375% auto no-repeat #07121f}
+ header{position:absolute;left:3.8125%;top:3.7778%;gap:calc(11 * var(--u));font-size:calc(18 * var(--u));font-weight:760;letter-spacing:0;line-height:1.45}
+ header>img{width:calc(58 * var(--u));height:auto}
+ header>span>span{font-size:calc(15 * var(--u));line-height:1.65}
+ h1{position:absolute;left:3.8125%;top:20.66667%;width:42.8125%;margin:0}
+ .jp{display:flex;position:absolute;left:4.9375%;top:44.8%;font:600 calc(20 * var(--u))/1.3 system-ui;color:#f8f7f0;align-items:center;gap:1em}
+ .jp::before,.jp::after{content:"";border-top:calc(2.5 * var(--u)) solid var(--ember);width:calc(126 * var(--u))}
+ .jp::after{width:calc(209 * var(--u));border-top:1px solid #9bb6c559}
+ .link,#fault{position:absolute;top:56%;width:37.75%;left:4.75%;min-width:0}
+ .info{font-size:clamp(11px,calc(19 * var(--u)),25px)}
+ .info span{white-space:nowrap}
+ #rail{height:max(4px,calc(10 * var(--u)))}
+ footer{position:absolute;top:92.6%;left:4.75%;width:90.5%;padding-top:calc(18 * var(--u));border-top:1px solid #859bb48a;font-size:calc(17 * var(--u))}
+ #fault{font-size:clamp(11px,calc(24 * var(--u)),26px)}
+}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" width="1280" height="720" aria-label="The Kurose Protocol. Choose a district with the arrow keys and press Enter to deploy. Press P to pause.">A WebGL 2 browser with keyboard controls is required.</canvas>
+<section id="status" aria-label="Loading The Kurose Protocol"><div id="sheet">
+<header><img src="mark.svg" alt=""><span>Metropolitan Rescue<span>Special Operations    /    K-03</span></span></header>
+<main>
+<h1><img src="wordmark.svg" alt="The Kurose Protocol"></h1>
+<div class="jp" lang="ja">クロセ・プロトコル</div>
+<div class="link" id="connect">
+<div class="info"><span id="phase" aria-live="polite">Connecting</span><span id="percent"></span></div>
+<div id="rail" role="progressbar" aria-label="Game download" aria-valuemin="0" aria-valuemax="100"><span id="bar"></span></div>
+</div>
+<div id="fault" hidden><p role="alert" id="reason"></p><button id="retry">Reload</button></div>
+</main>
+<footer><b>Emergency deployment</b> Shiba <i></i> Shinjuku <i></i> Minato Mirai</footer>
+</div></section>
+<div id="hint" role="status"></div>
+<noscript>Enable JavaScript to run the game.</noscript>
+<script src="index.js"></script>
+<script>
+'use strict';
+(() => {
+    const byId = id => document.getElementById(id);
+    const canvas = byId('canvas'), status = byId('status');
+    let failed = false;
+    const fail = message => {
+        failed = true;
+        byId('connect').hidden = true;
+        byId('reason').textContent = message;
+        byId('fault').hidden = false;
+        byId('retry').focus();
+    };
+    byId('retry').onclick = () => location.reload();
+    if (location.protocol === 'file:') {
+        fail('Open the game from its web address or a local HTTP server.');
+        return;
+    }
+    if (typeof Engine === 'undefined') {
+        fail('The game engine could not be loaded. Check the connection and try again.');
+        return;
+    }
+    if (Engine.getMissingFeatures({threads:false}).length) {
+        fail('Please use a current desktop browser with WebGL 2, WebAssembly and hardware acceleration enabled.');
+        return;
+    }
+    const progress = (received, total) => {
+        if (received <= 0 || total <= 0) return;
+        const pct = Math.min(100, Math.floor(100 * received / total));
+        byId('phase').textContent = 'Loading deployment';
+        byId('percent').textContent = pct + '%';
+        byId('bar').style.transform = 'scaleX(' + pct / 100 + ')';
+        byId('rail').setAttribute('aria-valuenow', String(pct));
+    };
+    let notice;
+    function flash(message) {
+        clearTimeout(notice);
+        byId('hint').textContent = message;
+        notice = setTimeout(() => byId('hint').textContent = '', 4600);
+    }
+    let ready = false;
+    function resize() {
+        const unit = Math.round(Math.min(100, Math.max(68, Math.min(innerWidth/16,innerHeight/9))));
+        if (canvas.width !== unit*16 || canvas.height !== unit*9) {
+            canvas.width = unit * 16;
+            canvas.height = unit * 9;
+        }
+    }
+    resize();
+    addEventListener('resize',resize);
+    addEventListener('blur', () => { if (ready) canvas.blur(); });
+    document.addEventListener('visibilitychange', () => { if (ready && document.hidden) canvas.blur(); });
+    addEventListener('focus', () => { if (ready) canvas.focus({preventScroll:true}); });
+    canvas.addEventListener('contextmenu', event => event.preventDefault());
+    document.addEventListener('keydown', async event => {
+        if (!ready || event.repeat || event.code !== 'KeyG' || event.ctrlKey || event.metaKey || event.altKey) return;
+        event.preventDefault();
+        try {
+            if (document.fullscreenElement) await document.exitFullscreen();
+            else await document.documentElement.requestFullscreen();
+            canvas.focus({preventScroll:true});
+        } catch {
+            flash('Fullscreen is unavailable. Use the browser’s fullscreen command.');
+        }
+    },true);
+    canvas.addEventListener('webglcontextlost', () => flash('Graphics interrupted. If the image stays frozen, reload the page.'));
+    const config = {"args":[],"executable":"index","fileSizes":{"index.pck":38109496,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[]};
+    const engine = new Engine({...config, canvas, canvasResizePolicy:0, onProgress:progress});
+    async function launch() {
+        await Promise.all([engine.init('index'), engine.preloadFile('index.pck','index.pck')]);
+        progress(1,1);
+        byId('phase').textContent = 'Preparing flight systems';
+        byId('percent').textContent = 'Stand by';
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await engine.start({args:['--main-pack','index.pck']});
+        if (failed) return;
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            canvas.focus({preventScroll:true});
+            ready = true;
+            status.style.pointerEvents = 'none';
+            status.style.opacity = '0';
+            setTimeout(() => status.remove(),350);
+        }));
+    }
+    launch().catch(() => fail('Could not start the game. Check the connection and try reloading in a current desktop browser.'));
+})();
+</script>
+</body>
+</html>
+
+
+
+
