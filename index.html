@@ -19,8 +19,26 @@
 body,html{width:100%;height:100%;margin:0;background:var(--page);color:#F5F3E9;overflow:hidden;user-select:none;-webkit-user-select:none}
 body{display:grid;place-items:center;font-family:Station,system-ui,sans-serif;font-weight:600}
 canvas{display:block;width:min(100vw,177.77778vh);height:min(56.25vw,100vh);outline:none;touch-action:none;object-fit:contain}
-canvas:fullscreen{object-fit:fill;scale:var(--fitx,1) var(--fity,1)}
-canvas::backdrop{background:#07121F}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:grid;place-items:center;background:var(--page)}
+#stage::backdrop{background:var(--page)}
+/* Keep the action inside the same frame as the control so the exit command
+   stays visible when the browser places the stage in its fullscreen layer. */
+#screen{--accent:var(--ice);display:flex;align-items:center;justify-content:center;gap:.58em;position:absolute;left:50%;transform:translateX(-50%);top:var(--tab-top,0);
+    height:clamp(24px,2.88vh,38px);min-width:12.1em;padding:0 1.12em .04em;cursor:pointer;
+    background:#071727ed;color:#fffefa;border:0;border-bottom:1px solid var(--accent);
+    font:700 clamp(12px,1.64vh,19px)/1 Station,system-ui,sans-serif;letter-spacing:.035em;
+    clip-path:polygon(0 0,100% 0,100% 66%,calc(100% - .65em) 100%,.65em 100%,0 66%);
+    touch-action:manipulation}
+#screen[hidden]{display:none}
+#screen svg{color:var(--accent);width:1.2em;height:1.2em;stroke:currentColor;stroke-width:2.3;fill:none}
+#screen span{text-transform:uppercase;white-space:nowrap}
+#screen kbd{border:1px solid #69869a;border-radius:3px;font:600 .87em/1 Readout,monospace;padding:.12em .35em;color:var(--accent)}
+#screen .leave,#screen[aria-pressed=true] .enter{display:none}
+#screen[aria-pressed=true]{--accent:#8BFFD0}
+#screen[aria-pressed=true] .leave{display:block}
+#screen:hover,#screen:focus-visible{background:var(--accent);color:var(--page);outline:none;box-shadow:inset 0 0 0 2px var(--page)}
+#screen:is(:hover,:focus-visible) :is(svg,kbd){border-color:currentColor;color:inherit}
+#screen:active{background:var(--ember)}
 #status{position:fixed;inset:0;display:grid;align-items:center;overflow:hidden;transition:opacity .32s ease-in}
 #status::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07121F 1%,#10243Ae8 23%,#10243A00 67%),linear-gradient(0deg,#07121Fdd,transparent 56%),url('dispatch.webp') center/cover no-repeat}
 #sheet{position:relative;width:100%;height:100%;padding:6vh 5vw;display:flex;flex-direction:column;justify-content:space-between}
@@ -48,7 +66,8 @@ footer>i{display:block;width:3vw;height:1px;background:#aac0d3}
 #fault{max-width:34em;font-size:clamp(16px,1.42vw,22px);line-height:1.36}
 #fault p{margin:.65em 0}
 #fault button{font:inherit;border:0;color:var(--page);background:var(--ember);padding:.5em 1.15em;cursor:pointer}
-#hint{position:fixed;top:1rem;right:1rem;background:var(--page);padding:.65em 1em;max-width:85vw}
+#hint{position:absolute;top:calc(var(--tab-top,0px) + 2.9rem);left:50%;transform:translateX(-50%);text-align:center;
+      background:var(--page);padding:.65em 1em;max-width:85vw;color:white;border-left:3px solid var(--ember);pointer-events:none}
 #hint:empty{display:none}
 noscript{position:fixed;inset:auto 5vw 2vh;font-size:1.12rem;background:var(--page)}
 @media(max-aspect-ratio:1/1){
@@ -123,6 +142,7 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
 </style>
 </head>
 <body>
+<div id="stage">
 <canvas id="canvas" tabindex="0" width="1280" height="720" aria-busy="true" aria-label="The Kurose Protocol. Choose a district with the arrow keys and press Enter to deploy. Press P to pause.">A desktop WebGL 2 browser with a keyboard or gamepad is required.</canvas>
 <section id="status" aria-label="Loading The Kurose Protocol"><div id="sheet">
 <header><img src="mark.svg" alt=""><span>Metropolitan Rescue<span>Special Operations    /    K-03</span></span></header>
@@ -143,14 +163,22 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
 </main>
 <footer><b>Emergency deployment</b> Shiba <i></i> Shinjuku <i></i> Minato Mirai</footer>
 </div></section>
+<button hidden id="screen" type="button" aria-pressed="false" aria-controls="stage" aria-keyshortcuts="G" title="Full screen (G)">
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+<path class="enter" d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/>
+<path class="leave" d="M9 3V9H3M21 9H15V3M15 21V15H21M3 15H9V21"/>
+</svg>
+<span>Full screen</span><kbd aria-hidden="true">G</kbd></button>
 <div id="hint" role="status"></div>
 <noscript>Enable JavaScript to run the game.</noscript>
+</div>
 <script src="index.js"></script>
 <script>
 'use strict';
 (() => {
     const byId = id => document.getElementById(id);
     const canvas = byId('canvas'), status = byId('status');
+    const stage = byId('stage'), screenButton = byId('screen');
     let failed = false;
     const fail = message => {
         if (failed) return;
@@ -189,9 +217,14 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
     }
     let ready = false;
     function resize() {
-        const fitted = Math.min(innerWidth / 16, innerHeight / 9);
-        canvas.style.setProperty('--fitx', String(fitted*16/innerWidth));
-        canvas.style.setProperty('--fity', String(fitted*9/innerHeight));
+        const width = stage.clientWidth, height = stage.clientHeight;
+        const tab = screenButton.getBoundingClientRect().height;
+        // The first 3.4% of the backdrop sits above the first HUD lettering.
+        // Small windows need a few extra letterbox pixels to protect the HUD.
+        const fitted = Math.min(width / 16, height / 9, Math.max(1,height-2*tab)/8.388);
+        canvas.style.width = fitted*16+'px';
+        canvas.style.height = fitted*9+'px';
+        stage.style.setProperty('--tab-top',Math.max(0,Math.round((height-fitted*9)/2-tab-6))+'px');
         const density = Math.min(1.5, window.devicePixelRatio || 1);
         const unit = Math.round(Math.min(120, Math.max(68, fitted * density)));
         if (canvas.width !== unit*16 || canvas.height !== unit*9) {
@@ -205,22 +238,77 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
     document.addEventListener('visibilitychange', () => { if (ready && document.hidden) canvas.blur(); });
     addEventListener('focus', () => { if (ready) canvas.focus({preventScroll:true}); });
     canvas.addEventListener('contextmenu', event => event.preventDefault());
-    document.addEventListener('keydown', async event => {
-        if (!ready || event.repeat || event.code !== 'KeyG' || event.ctrlKey || event.metaKey || event.altKey) return;
-        event.preventDefault();
-        try {
-            if (document.fullscreenElement) await document.exitFullscreen();
-            else await canvas.requestFullscreen();
-            canvas.focus({preventScroll:true});
-        } catch {
-            flash('Fullscreen is unavailable. Use the browser’s fullscreen command.');
+    const fullElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+    const full = () => fullElement() === stage;
+    const focusGame = () => {
+        if (ready && !document.hidden) canvas.focus({preventScroll:true});
+    };
+    let pending = false;
+    function syncScreen() {
+        const label = full() ? 'Exit full screen' : 'Full screen';
+        screenButton.setAttribute('aria-pressed',String(full()));
+        screenButton.querySelector('span').textContent = label;
+        screenButton.title = label+' (G)';
+        pending = false;
+        resize();
+        focusGame();
+    }
+    function unavailable() {
+        syncScreen();
+        flash(window.self !== window.top
+            ? 'Full screen is blocked in this frame. Open the game in a separate tab. The game fits this frame.'
+            : 'Full screen is unavailable here. The game fits this window. Try the browser’s Full Screen command.');
+    }
+    async function switchScreen() {
+        if (!ready || pending) return;
+        const leaving = full();
+        const method = leaving ? document.exitFullscreen || document.webkitExitFullscreen :
+            stage.requestFullscreen || stage.webkitRequestFullscreen;
+        if (!method || (!leaving && (document.fullscreenEnabled ?? document.webkitFullscreenEnabled) === false)) {
+            unavailable();
+            return;
         }
+        pending = true;
+        byId('hint').textContent = '';
+        try {
+            const op = method.call(leaving ? document : stage);
+            if (op) await op;
+            // Older WebKit signals completion only through the change event.
+            if (full() === !leaving) syncScreen();
+            else setTimeout(() => { if (pending) syncScreen(); },1200);
+        } catch {
+            unavailable();
+        }
+    }
+    // Keep a pointer click on the control from blurring the canvas, changing
+    // pause state, advancing a panel or sending a stray shot to the engine.
+    for (const type of ['pointerdown','mousedown','dblclick','contextmenu']) {
+        screenButton.addEventListener(type,e => { e.preventDefault(); e.stopPropagation(); });
+    }
+    screenButton.addEventListener('click',event => {
+        event.preventDefault(); event.stopPropagation(); switchScreen();
+    });
+    window.addEventListener('keydown', event => {
+        if (!ready || event.ctrlKey || event.metaKey || event.altKey) return;
+        const onButton = event.target === screenButton;
+        const access = event.code==='Tab' && (onButton || event.shiftKey);
+        const shortcut = event.code==='KeyG' || (event.code==='Escape' && full());
+        const click = onButton && ['Enter','Space','NumpadEnter'].includes(event.code);
+        if (!(access || shortcut || click)) return;
+        event.preventDefault(); event.stopImmediatePropagation();
+        if (event.repeat) return;
+        if (access) {
+            if (onButton) focusGame();
+            else screenButton.focus({preventScroll:true});
+        } else switchScreen();
     },true);
-    document.addEventListener('fullscreenchange', resize);
-    document.addEventListener('fullscreenerror', () => flash('Fullscreen is unavailable. Use the browser’s fullscreen command.'));
+    for (const prefix of ['','webkit']) {
+        document.addEventListener(prefix+'fullscreenchange',syncScreen);
+        document.addEventListener(prefix+'fullscreenerror',unavailable);
+    }
     canvas.addEventListener('webglcontextlost', () => flash('Graphics interrupted. If the image stays frozen, reload the page.'));
-    const config = {"args":[],"executable":"index","fileSizes":{"index.pck":60504576,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[]};
-    const pack = 'index.pck?v=72c188a833735000';
+    const config = {"args":[],"executable":"index","fileSizes":{"index.pck":60504288,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[]};
+    const pack = 'index.pck?v=e51b46d91cecc3b8';
     config.fileSizes[pack] = config.fileSizes['index.pck'];
     const engine = new Engine({...config, canvas, canvasResizePolicy:0, onProgress:progress});
     async function launch() {
@@ -272,6 +360,8 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
             canvas.setAttribute('aria-busy','false');
             canvas.focus({preventScroll:true});
             ready = true;
+            screenButton.hidden = false;
+            syncScreen();
             status.style.pointerEvents = 'none';
             status.style.opacity = '0';
             setTimeout(() => status.remove(),350);

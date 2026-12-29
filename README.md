@@ -6,6 +6,8 @@ The conductor counts 86 people aboard evacuation train E86. The rescue machine h
 
 **Quick start** · Select **Shiba** and press **Enter**. Steer with **A / D**, hold **Space** to fire and tap **C** on cyan to send the first shot back. On a gamepad, use **A** to deploy, **left stick** to steer, **RT** to fire and **LB** to reflect.
 
+Click **Full screen** at the top of the game or press **G**. The button stays visible through story scenes, combat and pause. Click **Exit full screen** or press **G** or **Esc** to return to the browser window.
+
 [![A tank confronts Gatebreaker in Shiba as the giant holds E86 beside the elevated line. Play The Kurose Protocol.](media/shiba.webp)](https://bhaisley.github.io/the-kurose-protocol/)
 
 An emergency signal wakes the machines that built Tokyo and Yokohama. The Black Current has corrupted what they see. Pilot one transforming mech through three districts, break the damaged relays and give the machines a chance to finish the rescue.
@@ -102,7 +104,7 @@ Use a standard-mapped controller with a desktop browser. Click inside the game t
 | **P** | Pause or resume |
 | **R** after defeat or while paused | Retry from the last checkpoint |
 | **T** while paused | Return to the title |
-| **G** | Toggle fullscreen |
+| **G** | Enter or exit full screen. At the title, **Shift + Tab** focuses the button for **Enter** or **Space**. |
 | **M / V** | Toggle sound or reduced motion |
 | **B / I** | Toggle graphics quality or frame rate display |
 
@@ -111,6 +113,8 @@ Use a standard-mapped controller with a desktop browser. Click inside the game t
 Use a current desktop browser with WebGL 2, WebAssembly and hardware acceleration enabled. Tested in Chrome on macOS. The startup files total about **93 MB** before server compression. The first launch also prepares the graphics shaders. Click the game or press **Enter** to enable browser audio. If you switch away during combat, the game pauses. Click the game and press **P** to resume.
 
 On larger displays, Quality renders up to 1920 × 1080. Press **B** for Performance mode to lower effects and cap the 3D view at 1600 × 900. Adjust music, effects, voices, camera motion, captions and flight hints independently in **Settings**. Reloading returns to the title and resets the current run. Your settings, unlocked rematches and best times stay in this browser when local storage is available.
+
+If a site blocks full screen, the game fits the available frame. You can also open the play link above in its own tab.
 
 This folder is a static Godot web build. To run a local copy, serve the folder over HTTP and open its root in your browser. Opening the HTML directly from disk will not load the game.
 
