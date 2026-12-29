@@ -19,6 +19,8 @@
 body,html{width:100%;height:100%;margin:0;background:var(--page);color:#F5F3E9;overflow:hidden;user-select:none;-webkit-user-select:none}
 body{display:grid;place-items:center;font-family:Station,system-ui,sans-serif;font-weight:600}
 canvas{display:block;width:min(100vw,177.77778vh);height:min(56.25vw,100vh);outline:none;touch-action:none;object-fit:contain}
+canvas:fullscreen{object-fit:fill;scale:var(--fitx,1) var(--fity,1)}
+canvas::backdrop{background:#07121F}
 #status{position:fixed;inset:0;display:grid;align-items:center;overflow:hidden;transition:opacity .32s ease-in}
 #status::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07121F 1%,#10243Ae8 23%,#10243A00 67%),linear-gradient(0deg,#07121Fdd,transparent 56%),url('dispatch.webp') center/cover no-repeat}
 #sheet{position:relative;width:100%;height:100%;padding:6vh 5vw;display:flex;flex-direction:column;justify-content:space-between}
@@ -82,6 +84,35 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
  footer{position:absolute;top:92.6%;left:4.75%;width:90.5%;padding-top:calc(18 * var(--u));border-top:1px solid #859bb48a;font-size:calc(17 * var(--u))}
  #fault{font-size:clamp(11px,calc(24 * var(--u)),26px)}
 }
+/* Show the same descending guard cue the player meets in Shiba. No input
+   is taken during startup. Keep this still for reduced-motion settings. */
+#drill{display:none}
+@media(min-aspect-ratio:1/1) and (min-width:790px) and (min-height:480px){
+ #drill{position:absolute;display:block;top:67.6%;left:4.75%;width:34.5%;font-size:calc(19 * var(--u));opacity:0;animation:brief-in .35s 1s forwards}
+ #fault:not([hidden])~#drill{display:none}
+ #drill strong{display:block;font:600 .88em Readout,monospace;letter-spacing:.09em;color:#a9bfd4;text-transform:uppercase}
+ #lesson{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.84em;padding:.7em .9em;margin:.48em 0 .55em;background:linear-gradient(104deg,#0e263ce6,#07111de0);box-shadow:inset 0 0 0 1px #69809d73;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+ #lesson .key{font:600 1.03em Readout,monospace;border:1px solid currentColor;border-radius:.21em;padding:.1em .8em;color:#ffc063;animation:guard 3.4s linear infinite}
+ #lesson b{font-size:1.14em;letter-spacing:.01em;font-style:italic}
+ .cue{position:relative;display:grid;text-align:right}
+ .cue>span{grid-area:1/1;font-size:1em;color:#ffc063;animation:wait 3.4s linear infinite}
+ .cue>span+span{color:var(--ice);animation-name:now}
+ #stripe{position:relative;height:.4em;background:#38506a;grid-column:1/-1;display:block;overflow:visible}
+ #stripe>i,#stripe::before{content:"";display:block;position:absolute;inset:0;transform-origin:left}
+ #stripe>i{background:#ffc063;animation:meter 3.4s linear infinite}
+ #stripe::before{background:var(--ice);width:16%;z-index:1}
+ #stripe>u{position:absolute;inset:-.45em 0;z-index:2;animation:slide 3.4s linear infinite}
+ #stripe>u::before{content:"";display:block;height:100%;width:.2em;background:white;box-shadow:0 0 0 .06em var(--page)}
+ #drill p{margin:0;font-size:1.1em;letter-spacing:-.01em;text-shadow:0 1px 5px #07121f;font-weight:640;color:#e9f1f9}
+ #drill p b{color:var(--ice)}
+ @keyframes brief-in{to{opacity:1}}
+ @keyframes slide{0%,19%{transform:translateX(99.5%)}76.5%{transform:translateX(12%)}100%{transform:translateX(12%)}}
+ @keyframes meter{0%,19%{transform:scaleX(1)}76.5%,100%{transform:scaleX(.12)}}
+ @keyframes guard{0%,73.9%{color:#ffc063;background:transparent;border-color:#ffc063}74%,100%{color:#07121f;background:var(--ice);border-color:var(--ice)}}
+ @keyframes now{0%,73.9%{opacity:0}74%,100%{opacity:1}}
+ @keyframes wait{0%,73.9%{opacity:1}74%,100%{opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){#drill,#drill *{animation-delay:-3s!important;animation-play-state:paused!important}}
 </style>
 </head>
 <body>
@@ -96,6 +127,12 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
 <div id="rail" role="progressbar" aria-label="Game download" aria-valuemin="0" aria-valuemax="100"><span id="bar"></span></div>
 </div>
 <div id="fault" hidden><p role="alert" id="reason"></p><button id="retry">Reload</button></div>
+<aside id="drill">
+<strong>First defense &nbsp; / &nbsp; Timing example</strong>
+<div id="lesson" aria-hidden="true"><span class="key">C</span><b>REFLECT</b><span class="cue"><span>WAIT</span><span>NOW</span></span>
+<span id="stripe"><i></i><u></u></span></div>
+<p>Tap <b>C</b> when the white marker reaches cyan.</p>
+</aside>
 </main>
 <footer><b>Emergency deployment</b> Shiba <i></i> Shinjuku <i></i> Minato Mirai</footer>
 </div></section>
@@ -144,7 +181,11 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
     }
     let ready = false;
     function resize() {
-        const unit = Math.round(Math.min(100, Math.max(68, Math.min(innerWidth/16,innerHeight/9))));
+        const fitted = Math.min(innerWidth / 16, innerHeight / 9);
+        canvas.style.setProperty('--fitx', String(fitted*16/innerWidth));
+        canvas.style.setProperty('--fity', String(fitted*9/innerHeight));
+        const density = Math.min(1.5, window.devicePixelRatio || 1);
+        const unit = Math.round(Math.min(120, Math.max(68, fitted * density)));
         if (canvas.width !== unit*16 || canvas.height !== unit*9) {
             canvas.width = unit * 16;
             canvas.height = unit * 9;
@@ -161,17 +202,21 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
         event.preventDefault();
         try {
             if (document.fullscreenElement) await document.exitFullscreen();
-            else await document.documentElement.requestFullscreen();
+            else await canvas.requestFullscreen();
             canvas.focus({preventScroll:true});
         } catch {
             flash('Fullscreen is unavailable. Use the browser’s fullscreen command.');
         }
     },true);
+    document.addEventListener('fullscreenchange', resize);
+    document.addEventListener('fullscreenerror', () => flash('Fullscreen is unavailable. Use the browser’s fullscreen command.'));
     canvas.addEventListener('webglcontextlost', () => flash('Graphics interrupted. If the image stays frozen, reload the page.'));
-    const config = {"args":[],"executable":"index","fileSizes":{"index.pck":38109496,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[]};
+    const config = {"args":[],"executable":"index","fileSizes":{"index.pck":51076196,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[]};
+    const pack = 'index.pck?v=e5af457f5e8008ca';
+    config.fileSizes[pack] = config.fileSizes['index.pck'];
     const engine = new Engine({...config, canvas, canvasResizePolicy:0, onProgress:progress});
     async function launch() {
-        await Promise.all([engine.init('index'), engine.preloadFile('index.pck','index.pck')]);
+        await Promise.all([engine.init('index'), engine.preloadFile(pack, 'index.pck')]);
         progress(1,1);
         byId('phase').textContent = 'Preparing flight systems';
         byId('percent').textContent = 'Stand by';
@@ -191,7 +236,3 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
 </script>
 </body>
 </html>
-
-
-
-

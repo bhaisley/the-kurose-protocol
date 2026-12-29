@@ -1,10 +1,10 @@
 # The Kurose Protocol
 
-**[▶ Play in your browser](https://bhaisley.github.io/the-kurose-protocol/)** · Single player · Desktop keyboard · English voice and captions
-
 The conductor counts 86 people aboard evacuation train E86. The rescue machine holding it counts **zero**.
 
-![An armored tank confronts Gatebreaker in Shiba while the giant holds E86 beside the elevated line.](media/shiba.webp)
+**[▶ Play in your browser](https://bhaisley.github.io/the-kurose-protocol/)** · Single player · Desktop keyboard or gamepad · English voices and captions
+
+[![A tank confronts Gatebreaker in Shiba as the giant holds E86 beside the elevated line. Play The Kurose Protocol.](media/shiba.webp)](https://bhaisley.github.io/the-kurose-protocol/)
 
 An emergency signal wakes the machines that built Tokyo and Yokohama. The Black Current has corrupted what they see. Pilot one transforming mech through three districts, break the damaged relays and give the machines a chance to finish the rescue.
 
@@ -12,7 +12,7 @@ An emergency signal wakes the machines that built Tokyo and Yokohama. The Black 
 
 Select **Shiba** and press **Enter**. Steer with **A / D** and hold **Space** to fire. The opening run teaches you to return a shot and counter a strike. You can start any district directly from the title.
 
-**Watch the timing bar.** Gold gives you advance warning. Act when the cue turns cyan and reads **NOW**.
+**Watch the white marker move left.** Gold gives you advance warning. Act as the marker reaches the cyan strip and **NOW** lights up.
 
 | Threat | Move |
 | --- | --- |
@@ -21,40 +21,63 @@ Select **Shiba** and press **Enter**. Steer with **A / D** and hold **Space** to
 | Dodge lance | Tap **Shift** on cyan. Point the dash with **A / D**. |
 | Shockwave | Anchor as a tank or lift above it in jet form. |
 | Arm sweep or missiles | Change altitude, break away or barrel roll across the attack. |
+| Winch sweep | Dash with **Shift** or deflect the hook with **C**. |
 
-A locked relay can withstand sustained gunfire. Earn the opening, switch to skater and pour fire into the exposed system.
+Gunfire alone can’t unlock a relay. After a counter, look for **EXPOSED**. Fire a tank salvo into the opening or switch to skater mid-flight. The skater keeps your momentum and swings toward the target, letting you carve around the giant and cut into its flank.
 
 ## Three districts, one machine
 
 **01 · Shiba, Tokyo** — Punch through the armored column in tank form. Get close to Gatebreaker without losing sight of the train.
 
-**02 · Shinjuku, Tokyo** — Carve between towers in hover skates, then turn beneath Veil Ray as it crosses the skyline.
+**02 · Shinjuku, Tokyo** — Carve between towers in hover skates, then dodge beneath Veil Ray. The residents behind Tower 04’s darkened windows need a way out.
 
 ![Looking up at Veil Ray from the Shinjuku tower district in skater form.](media/shinjuku.webp)
 
 **03 · Minato Mirai, Yokohama** — Thread the airborne relay gates beside the illuminated wheel. Climb over the Regent, dive under a sweeping arm and shift into a ground attack.
 
-![A jet approaches the clock wheel and sail-shaped hotel in futuristic Yokohama.](media/yokohama.webp)
+![A jet approaches the bay bridge, Landmark Tower, clock wheel and sail-shaped hotel in futuristic Yokohama.](media/yokohama.webp)
 
-![The jet climbs directly over the Regent as its arm begins a sweep.](media/jet.webp)
+![The jet banks hard and launches Starfall into the Regent’s approach.](media/jet.webp)
+
+## Arsenal
+
+Press **U** on the title or pause screen to inspect all three loadouts. Choose **1 / 2 / 3**, then drag the model to rotate it. In combat, **X** fires the selected secondary weapon. A successful parry takes priority and turns **X** into a riposte. Land hits and evade attacks to build Flux. Press **E** at full charge for the current form’s special.
+
+| Form | **X** · secondary | **E** · full Flux |
+| --- | --- | --- |
+| Tank | **Artillery** lands twin shells in a wide blast. The barrels slow you as they rise. | **Fault Line** drives six shots into the target. |
+| Skater | **Sword** chains three close cuts. Tap once per hit. Land the third to gain 13 Flux. | **Crescent** lunges with a charged blade. Strike from a flank for more damage. |
+| Jet | **Seekers** track several targets with 12 missiles. Roll away as they close. | **Starfall** launches two waves of twelve missiles. |
+
+**Fly, drive or skate through supply cells.** Green Repair restores 22 hull and 15 Flux. Gold Overdrive adds 32% damage for seven seconds. Blue Barrier blocks one ordinary hit within twelve seconds. A relay counter still needs your timing.
 
 ## Flight controls
 
-Each approach features a single form. **All three unlock at giant contact.**
+The approach locks you into **Tank** in Shiba, **Skater** in Shinjuku and **Jet** in Minato Mirai. **Transform freely once the giant arrives.**
 
 | Input | Action |
 | --- | --- |
 | **A / D** | Steer on the approach. Orbit while locked on. |
 | **W / S** | Climb and dive on the flight approach. Close in or fall back in the arena. |
-| **1 / 2 / 3** | Tank cannon, boost skater, jet fighter |
-| **Q / Z** | Cycle forms forward or back |
-| **R / F** | Climb or dive in jet combat |
-| **Shift** | Dash or barrel roll |
+| **1 / 2 / 3** | Transform into Tank, Skater or Jet during a giant fight |
+| **Q / Z** | Cycle forms in a giant fight |
+| **R / F** | Climb or dive in jet form throughout the flight route and combat |
+| **Shift** | Dash on the ground or barrel roll in Jet |
 | **Space** or left mouse | Hold to fire |
 | **C** then **X** | Timed guard, then riposte after a successful parry |
-| **E** | Spend a full Flux gauge on a burst |
+| **X** | Fire secondary weapon outside a riposte window |
+| **E** | Fire the equipped form’s special at full Flux |
 | **Tab** | Toggle target lock in the arena |
 | **Arrow keys** or right mouse drag | Turn the camera in the arena |
+
+## Gamepad
+
+Use a standard-mapped controller with a desktop browser. Click inside the game to enable audio, then press a D-pad direction to show controller prompts. On the title, **D-pad left / up / right** selects a district. **A** deploys and **B** skips an illustrated scene.
+
+- **Left stick** steers and changes distance. **Right stick** turns and controls jet altitude. You can also climb or dive with the left stick on the flight approach.
+- Hold **A** or the **right trigger** to fire. Tap **B** to dash or roll. Time **LB** to reflect or parry, then press **Y** for a riposte.
+- **Y** activates your secondary. **X** spends full Flux. **D-pad left / up / right** transforms into Tank, Skater or Jet. **RB** cycles forms.
+- **Back** toggles lock. **Start** pauses or resumes.
 
 ## Mission controls
 
@@ -62,9 +85,9 @@ Each approach features a single form. **All three unlock at giant contact.**
 | --- | --- |
 | **← / →** or **1 / 2 / 3** | Select a district at the title |
 | **Enter** | Deploy or continue |
-| **Space / Esc** | Advance or skip an illustrated scene |
+| **Space / Backspace** | Advance or skip an illustrated scene. Esc also skips outside fullscreen. |
 | **T** at the title | Replay the story |
-| **H / O** at the title or while paused | View controls or open settings |
+| **H / O / U** at the title or while paused | Controls, settings or 3D arsenal |
 | **P** | Pause or resume |
 | **R** after defeat or while paused | Retry from the last checkpoint |
 | **T** while paused | Return to the title |
@@ -74,16 +97,17 @@ Each approach features a single form. **All three unlock at giant contact.**
 
 ## Browser notes
 
-Use a current desktop browser with WebGL 2, WebAssembly and hardware acceleration enabled. Tested in Chrome on macOS. The first load downloads about **71 MB** and prepares the graphics shaders. Click the game or press Enter to enable browser audio. Press **B** for Performance mode if the action stutters. Adjust music, effects, voices, camera motion, captions and flight hints independently in **Settings**. Settings use local browser storage when available. Reloading returns to the title and resets the run.
+Use a current desktop browser with WebGL 2, WebAssembly and hardware acceleration enabled. Tested in Chrome on macOS. The first load downloads about **84 MB** and prepares the graphics shaders. Click the game or press **Enter** to enable browser audio. If you switch away during combat, the game pauses. Click the game and press **P** to resume.
+
+On larger displays, Quality renders up to 1920 × 1080. Press **B** for Performance mode to lower effects and cap the 3D view at 1600 × 900. Adjust music, effects, voices, camera motion, captions and flight hints independently in **Settings**. Settings use local browser storage when available. Reloading returns to the title and resets the run.
 
 This folder is a static Godot web build. To run a local copy, serve the folder over HTTP and open its root in your browser. Opening the HTML directly from disk will not load the game.
 
 ## Credits
 
-Original game, city and machine designs. The illustrated scenes use original AI-generated artwork. The original score was generated locally in ComfyUI with [ACE Music](https://acemusic.ai) v1 Flash and [MiniMax Music3](https://huggingface.co/MiniMaxAI/MiniMax-Music3), then edited for play. English dialogue uses synthetic catalog voices from OpenAI Sound. The mechanical effects combine original synthesis with machine-generated foley from OpenAI Sound. No model weights are included.
+Original game, city and machine designs. The illustrated scenes use original AI-generated artwork. The original score was generated locally in ComfyUI with [ACE Music](https://acemusic.ai) v1 Flash, [YuE2](https://github.com/movane/YuE2) and [MiniMax-Music3](https://huggingface.co/MiniMaxAI/MiniMax-Music3), then edited for play. English dialogue uses synthetic catalog voices from OpenAI Sound. The mechanical effects combine original synthesis with machine-generated foley from OpenAI Sound. No model weights are included.
 
 [Godot 4.8 and third-party notices](licenses/GODOT_NOTICES.txt) · [Emscripten](licenses/Emscripten.txt) · [musl](licenses/musl.txt) · [Oxanium](licenses/Oxanium.txt) · [IBM Plex Mono](licenses/Plex.txt) · [Barlow](licenses/Barlow.txt) · [Noto Sans JP, signage subset](licenses/NotoSansJP.txt)
-
 
 
 
