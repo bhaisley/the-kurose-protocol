@@ -112,11 +112,18 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
  @keyframes now{0%,73.9%{opacity:0}74%,100%{opacity:1}}
  @keyframes wait{0%,73.9%{opacity:1}74%,100%{opacity:0}}
 }
-@media(prefers-reduced-motion:reduce){#drill,#drill *{animation-delay:-3s!important;animation-play-state:paused!important}}
+@media(prefers-reduced-motion:reduce){
+ #drill,#drill *{animation:none!important}
+ #drill{opacity:1}
+ #lesson .key{color:#07121f;background:var(--ice);border-color:var(--ice)}
+ #stripe>u{transform:translateX(12%)}
+ #stripe>i{transform:scaleX(.12)}
+ .cue>span:first-child{opacity:0}
+}
 </style>
 </head>
 <body>
-<canvas id="canvas" tabindex="0" width="1280" height="720" aria-label="The Kurose Protocol. Choose a district with the arrow keys and press Enter to deploy. Press P to pause.">A WebGL 2 browser with keyboard controls is required.</canvas>
+<canvas id="canvas" tabindex="0" width="1280" height="720" aria-busy="true" aria-label="The Kurose Protocol. Choose a district with the arrow keys and press Enter to deploy. Press P to pause.">A desktop WebGL 2 browser with a keyboard or gamepad is required.</canvas>
 <section id="status" aria-label="Loading The Kurose Protocol"><div id="sheet">
 <header><img src="mark.svg" alt=""><span>Metropolitan Rescue<span>Special Operations    /    K-03</span></span></header>
 <main>
@@ -131,7 +138,7 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
 <strong>First defense &nbsp; / &nbsp; Timing example</strong>
 <div id="lesson" aria-hidden="true"><span class="key">C</span><b>REFLECT</b><span class="cue"><span>WAIT</span><span>NOW</span></span>
 <span id="stripe"><i></i><u></u></span></div>
-<p>Tap <b>C</b> when the white marker reaches cyan.</p>
+<p>Tap <b>C</b> or <b>LB</b> as the white marker reaches cyan.</p>
 </aside>
 </main>
 <footer><b>Emergency deployment</b> Shiba <i></i> Shinjuku <i></i> Minato Mirai</footer>
@@ -169,7 +176,7 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
     const progress = (received, total) => {
         if (received <= 0 || total <= 0) return;
         const pct = Math.min(70, Math.floor(70 * received / total));
-        byId('phase').textContent = 'Loading deployment';
+        if (byId('phase').textContent !== 'Loading deployment') byId('phase').textContent = 'Loading deployment';
         byId('percent').textContent = pct + '%';
         byId('bar').style.transform = 'scaleX(' + pct / 100 + ')';
         byId('rail').setAttribute('aria-valuenow', String(pct));
@@ -212,8 +219,8 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
     document.addEventListener('fullscreenchange', resize);
     document.addEventListener('fullscreenerror', () => flash('Fullscreen is unavailable. Use the browser’s fullscreen command.'));
     canvas.addEventListener('webglcontextlost', () => flash('Graphics interrupted. If the image stays frozen, reload the page.'));
-    const config = {"args":[],"executable":"index","fileSizes":{"index.pck":59293172,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[]};
-    const pack = 'index.pck?v=ccb12c364a5b1383';
+    const config = {"args":[],"executable":"index","fileSizes":{"index.pck":60504576,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[]};
+    const pack = 'index.pck?v=72c188a833735000';
     config.fileSizes[pack] = config.fileSizes['index.pck'];
     const engine = new Engine({...config, canvas, canvasResizePolicy:0, onProgress:progress});
     async function launch() {
@@ -262,6 +269,7 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
         }
         if (failed) return;
         requestAnimationFrame(() => requestAnimationFrame(() => {
+            canvas.setAttribute('aria-busy','false');
             canvas.focus({preventScroll:true});
             ready = true;
             status.style.pointerEvents = 'none';

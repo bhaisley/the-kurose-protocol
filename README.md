@@ -4,13 +4,15 @@ The conductor counts 86 people aboard evacuation train E86. The rescue machine h
 
 **[▶ Play in your browser](https://bhaisley.github.io/the-kurose-protocol/)** · Single player · Desktop keyboard or gamepad · English voices and captions
 
+**Quick start** · Select **Shiba** and press **Enter**. Steer with **A / D**, hold **Space** to fire and tap **C** on cyan to send the first shot back. On a gamepad, use **A** to deploy, **left stick** to steer, **RT** to fire and **LB** to reflect.
+
 [![A tank confronts Gatebreaker in Shiba as the giant holds E86 beside the elevated line. Play The Kurose Protocol.](media/shiba.webp)](https://bhaisley.github.io/the-kurose-protocol/)
 
 An emergency signal wakes the machines that built Tokyo and Yokohama. The Black Current has corrupted what they see. Pilot one transforming mech through three districts, break the damaged relays and give the machines a chance to finish the rescue.
 
-## First deployment
+## Your first counter
 
-Select **Shiba** and press **Enter**. Steer with **A / D** and hold **Space** to fire. The opening run teaches you to return a shot and counter a strike. You can start any district directly from the title.
+You can launch any district from the title. Shiba lets you practice defense against smaller machines. A timed guard returns a shot automatically. Against a melee strike, a timed guard opens a **RIPOSTE** window. Press **X** on the keyboard or **Y** on a gamepad to strike back.
 
 **Watch the white marker move left.** Gold gives you advance warning. Act as the marker reaches the cyan strip and **NOW** lights up. Release the button between attempts. Holding guard through the warning starts recovery too soon.
 
@@ -21,7 +23,9 @@ Select **Shiba** and press **Enter**. Steer with **A / D** and hold **Space** to
 | Dodge lance | Tap **Shift** on cyan. Point the dash with **A / D**. |
 | Shockwave | Anchor as a tank or lift above it in jet form. |
 | Arm sweep or missiles | Change altitude, break away or barrel roll across the attack. |
+| Veil Ray’s tether | Steer clear to avoid damage. Dash with **Shift** on cyan to snap the tether and expose the relay. |
 | Winch sweep | Dash with **Shift** or deflect the hook with **C**. |
+| Black Current wall | Slip through the blue opening for full Flux. Climb over the wall or time a dash to escape. |
 
 Gunfire alone can’t unlock a relay. After a counter, look for **EXPOSED**. Fire a tank salvo into the opening or switch to skater mid-flight. The skater keeps your momentum and swings toward the target, letting you carve around the giant and cut into its flank.
 
@@ -84,6 +88,7 @@ Use a standard-mapped controller with a desktop browser. Click inside the game t
 - Hold **A** or the **right trigger** to fire. Tap **B** to dash or roll. Time **LB** to reflect or parry, then press **Y** for a riposte.
 - **Y** activates your secondary. **X** spends full Flux. **D-pad left / up / right** transforms into Tank, Skater or Jet. **RB** cycles forms.
 - **Back** toggles lock. **Start** pauses or resumes.
+- At the title, **LB** replays the story and **Y** opens controls. While paused, **Back** opens controls, **D-pad Down** retries and **D-pad Up** returns to the title. Pause during a warning or a riposte to see your next move and the time remaining.
 
 ## Mission controls
 
@@ -103,7 +108,7 @@ Use a standard-mapped controller with a desktop browser. Click inside the game t
 
 ## Browser notes
 
-Use a current desktop browser with WebGL 2, WebAssembly and hardware acceleration enabled. Tested in Chrome on macOS. The startup files total about **92 MB** before server compression. The first launch also prepares the graphics shaders. Click the game or press **Enter** to enable browser audio. If you switch away during combat, the game pauses. Click the game and press **P** to resume.
+Use a current desktop browser with WebGL 2, WebAssembly and hardware acceleration enabled. Tested in Chrome on macOS. The startup files total about **93 MB** before server compression. The first launch also prepares the graphics shaders. Click the game or press **Enter** to enable browser audio. If you switch away during combat, the game pauses. Click the game and press **P** to resume.
 
 On larger displays, Quality renders up to 1920 × 1080. Press **B** for Performance mode to lower effects and cap the 3D view at 1600 × 900. Adjust music, effects, voices, camera motion, captions and flight hints independently in **Settings**. Reloading returns to the title and resets the current run. Your settings, unlocked rematches and best times stay in this browser when local storage is available.
 
