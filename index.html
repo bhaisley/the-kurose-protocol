@@ -139,6 +139,21 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
  #stripe>i{transform:scaleX(.12)}
  .cue>span:first-child{opacity:0}
 }
+/* Browser sound can stay locked when the first input is a controller.
+   Keep this button in the same clear strip as Full screen. */
+#soundgate{
+ display:flex;position:absolute;top:var(--tab-top,0);
+ left:calc(50% + var(--tab-half,6.5em) + 5px);height:clamp(24px,2.88vh,38px);
+ background:#071727ed;color:#ffc063;border:0;border-bottom:1px solid currentColor;
+ font:700 clamp(12px,1.64vh,19px)/1 Station,system-ui,sans-serif;letter-spacing:.035em;
+ align-items:center;justify-content:center;padding:0 .96em;gap:.47em;
+ clip-path:polygon(0 0,100% 0,100% 66%,calc(100% - .65em) 100%,.65em 100%,0 66%);
+ cursor:pointer;touch-action:manipulation;white-space:nowrap;text-transform:uppercase
+}
+#soundgate[hidden]{display:none}
+#soundgate svg{width:1.21em;height:1.21em;stroke:currentColor;stroke-width:2;fill:none}
+#soundgate:hover,#soundgate:focus-visible{background:#ffc063;color:#07121f;outline:0;box-shadow:inset 0 0 0 2px #07121f}
+@media(max-width:455px){#soundgate span{display:none}}
 </style>
 </head>
 <body>
@@ -155,7 +170,7 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
 </div>
 <div id="fault" hidden><p role="alert" id="reason"></p><button id="retry">Reload</button></div>
 <aside id="drill">
-<strong>First defense &nbsp; / &nbsp; Timing example</strong>
+<strong>Practice at the title with H or Y / Triangle</strong>
 <div id="lesson" aria-hidden="true"><span class="key">C</span><b>REFLECT</b><span class="cue"><span>WAIT</span><span>NOW</span></span>
 <span id="stripe"><i></i><u></u></span></div>
 <p>Tap <b>C</b>, <b>LB</b> or <b>L1</b> as the marker reaches cyan.</p>
@@ -169,6 +184,9 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
 <path class="leave" d="M9 3V9H3M21 9H15V3M15 21V15H21M3 15H9V21"/>
 </svg>
 <span>Full screen</span><kbd aria-hidden="true">G</kbd></button>
+<button hidden type="button" id="soundgate" aria-label="Enable browser audio" title="Enable browser audio">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 4V20L7 15H3ZM16 8Q20 12 16 16M19 4Q26 12 19 20"/></svg>
+<span>Enable audio</span></button>
 <div id="hint" role="status"></div>
 <noscript>Enable JavaScript to run the game.</noscript>
 </div>
@@ -213,7 +231,9 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
             return false;
         }
     }});
+    let refreshTransfer;
     const progress = (received, total) => {
+        if (refreshTransfer && received > 0) refreshTransfer();
         if (received <= 0 || total <= 0) return;
         const pct = Math.min(70, Math.floor(70 * received / total));
         if (byId('phase').textContent !== 'Loading deployment') byId('phase').textContent = 'Loading deployment';
@@ -228,9 +248,18 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
         notice = setTimeout(() => byId('hint').textContent = '', 4600);
     }
     let ready = false;
+    let playing = false, gameMuted = false;
+    Object.defineProperty(window,'kurosePlaying',{value:(active, muted) => {
+        if (typeof active !== 'boolean' || typeof muted !== 'boolean') return;
+        playing = active;
+        gameMuted = muted;
+        syncAudio();
+    }});
     function resize() {
         const width = stage.clientWidth, height = stage.clientHeight;
-        const tab = screenButton.getBoundingClientRect().height;
+        const buttonBox = screenButton.getBoundingClientRect();
+        const tab = buttonBox.height;
+        if (tab > 0) stage.style.setProperty('--tab-half',Math.ceil(buttonBox.width/2)+'px');
         // The first 3.4% of the backdrop sits above the first HUD lettering.
         // Small windows need a few extra letterbox pixels to protect the HUD.
         const fitted = Math.min(width / 16, height / 9, Math.max(1,height-2*tab)/8.388);
@@ -246,6 +275,7 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
     }
     resize();
     addEventListener('resize',resize);
+    document.fonts.ready.then(resize);
     addEventListener('blur', () => { if (ready) canvas.blur(); });
     document.addEventListener('visibilitychange', () => { if (ready && document.hidden) canvas.blur(); });
     addEventListener('focus', () => { if (ready) canvas.focus({preventScroll:true}); });
@@ -255,6 +285,37 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
     const focusGame = () => {
         if (ready && !document.hidden) canvas.focus({preventScroll:true});
     };
+    // Observe only the context made by this engine as it starts. Restore
+    // the original constructor immediately. No samples are read or captured.
+    const soundButton = byId('soundgate');
+    let gameAudio = null;
+    function syncAudio() {
+        const blocked = gameAudio && ['suspended','interrupted'].includes(gameAudio.state);
+        if (!blocked && document.activeElement === soundButton) focusGame();
+        soundButton.hidden = !(ready && blocked && !gameMuted);
+    }
+    function observeAudio() {
+        const key = window.AudioContext ? 'AudioContext' : 'webkitAudioContext';
+        const Native = window[key];
+        if (!Native || !Object.getOwnPropertyDescriptor(window,key)?.writable) return () => {};
+        const restore = () => { if (window[key] === Observer) window[key] = Native; };
+        const Observer = class extends Native {
+            constructor(...args) {
+                super(...args);
+                restore();
+                gameAudio = this;
+                this.addEventListener('statechange',syncAudio);
+            }
+        };
+        window[key] = Observer;
+        return restore;
+    }
+    function allowAudio() {
+        if (gameAudio && gameAudio.state !== 'running') {
+            gameAudio.resume().then(syncAudio).catch(() => flash('This browser blocked audio. Check the site’s sound permission.'));
+        }
+        focusGame();
+    }
     let pending = false;
     function syncScreen() {
         const label = full() ? 'Exit full screen' : 'Full screen';
@@ -295,36 +356,67 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
     // Keep a pointer click on the control from blurring the canvas, changing
     // pause state, advancing a panel or sending a stray shot to the engine.
     for (const type of ['pointerdown','mousedown','dblclick','contextmenu']) {
-        screenButton.addEventListener(type,e => { e.preventDefault(); e.stopPropagation(); });
+        for (const control of [screenButton,soundButton]) {
+            control.addEventListener(type,e => { e.preventDefault(); e.stopPropagation(); });
+        }
     }
+    soundButton.addEventListener('click',event => {
+        event.preventDefault(); event.stopPropagation(); allowAudio();
+    });
     screenButton.addEventListener('click',event => {
         event.preventDefault(); event.stopPropagation(); switchScreen();
     });
     window.addEventListener('keydown', event => {
         if (!ready || event.ctrlKey || event.metaKey || event.altKey) return;
-        const onButton = event.target === screenButton;
-        const access = event.code==='Tab' && (onButton || event.shiftKey);
+        const onSound = event.target === soundButton;
+        const onButton = event.target === screenButton || onSound;
+        const access = event.code==='Tab' && (onButton || event.shiftKey && !playing);
         const shortcut = event.code==='KeyG' || (event.code==='Escape' && full());
         const click = onButton && ['Enter','Space','NumpadEnter'].includes(event.code);
         if (!(access || shortcut || click)) return;
         event.preventDefault(); event.stopImmediatePropagation();
         if (event.repeat) return;
         if (access) {
-            if (onButton) focusGame();
-            else screenButton.focus({preventScroll:true});
-        } else switchScreen();
+            if ((onSound && !event.shiftKey) || !onButton) screenButton.focus({preventScroll:true});
+            else if (!soundButton.hidden && event.shiftKey && !onSound) soundButton.focus({preventScroll:true});
+            else focusGame();
+        } else if (click && onSound) allowAudio();
+        else switchScreen();
     },true);
     for (const prefix of ['','webkit']) {
         document.addEventListener(prefix+'fullscreenchange',syncScreen);
         document.addEventListener(prefix+'fullscreenerror',unavailable);
     }
     canvas.addEventListener('webglcontextlost', () => flash('Graphics interrupted. If the image stays frozen, reload the page.'));
-    const config = {"args":[],"executable":"index","fileSizes":{"index.pck":70437792,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[]};
-    const pack = 'index.pck?v=8f12371d6491e05c';
+    const config = {"args":[],"executable":"index","fileSizes":{"index.pck":71340916,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[]};
+    const pack = 'index.pck?v=c09667fb51e938a0';
     config.fileSizes[pack] = config.fileSizes['index.pck'];
     const engine = new Engine({...config, canvas, canvasResizePolicy:0, onProgress:progress});
     async function launch() {
-        await Promise.all([engine.init('index'), engine.preloadFile(pack, 'index.pck')]);
+        // The stock init promise resolves on success, but can remain pending
+        // if the engine fetch exhausts its retries. Observe the shared load
+        // promise directly. Both streams still start in parallel and the
+        // browser makes exactly one successful request for each.
+        let networkTimer;
+        const stalled = new Promise((resolve,reject) => {
+            refreshTransfer = () => {
+                clearTimeout(networkTimer);
+                if (!document.hidden) networkTimer = setTimeout(reject,60000);
+            };
+            refreshTransfer();
+            document.addEventListener('visibilitychange',refreshTransfer);
+        });
+        try {
+            const wasm = Engine.load('index', config.fileSizes['index.wasm']);
+            await Promise.race([
+                Promise.all([wasm.then(() => engine.init('index')), engine.preloadFile(pack, 'index.pck')]),
+                stalled,
+            ]);
+        } finally {
+            clearTimeout(networkTimer);
+            document.removeEventListener('visibilitychange',refreshTransfer);
+            refreshTransfer = null;
+        }
         progress(1,1);
         byId('phase').textContent = 'Starting engine';
         byId('percent').textContent = '70%';
@@ -360,7 +452,11 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
         });
         try {
             const start = new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
-                .then(() => engine.start({args:['--main-pack','index.pck']}));
+                .then(async () => {
+                    const restore = observeAudio();
+                    try { await engine.start({args:['--main-pack','index.pck']}); }
+                    finally { restore(); }
+                });
             await Promise.all([start,prepared]);
         } finally {
             observer.disconnect();
@@ -372,6 +468,7 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
             canvas.setAttribute('aria-busy','false');
             canvas.focus({preventScroll:true});
             ready = true;
+            syncAudio();
             screenButton.hidden = false;
             syncScreen();
             status.style.pointerEvents = 'none';

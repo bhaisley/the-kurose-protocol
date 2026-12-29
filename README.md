@@ -6,6 +6,8 @@ The conductor counts 86 people aboard evacuation train E86. The rescue machine h
 
 **Quick start** · Select **Shiba** and press **Enter**. Steer with **A / D**, hold **Space** to fire and tap **C** on cyan to send the first shot back. On a controller, use **A / Cross** to deploy, **left stick** to steer, **RT / R2** to fire and **LB / L1** to reflect.
 
+If you use a controller and see **Enable audio**, click it once for music, speech and timing cues. You can keep playing silently.
+
 Click **Full screen** at the top of the game or press **G**. The button stays visible through story scenes, combat and pause. Click **Exit full screen** or press **G** or **Esc** to return to the browser window.
 
 [![A tank confronts Gatebreaker in Shiba as the giant holds E86 beside the elevated line. Play The Kurose Protocol.](media/shiba.webp)](https://bhaisley.github.io/the-kurose-protocol/)
@@ -43,7 +45,12 @@ You can launch any district from the title. Shiba lets you practice defense agai
 
 Keep firing through the warning. Your twin guns keep cycling as you move, guard and change forms. Fire can strip the armor, but the sealed core still needs a timed counter. After a counter, look for **EXPOSED**. Fire a tank salvo into the opening or switch to skater mid-flight. The skater keeps your momentum and swings toward the target, letting you carve around the giant and cut into its flank.
 
-**Learn the six sounds.** Open **Controls** with **H** or **Y / Triangle** at the title or while paused. Use the left and right arrows or D-pad to listen to each cue, from a reflect to a winch deflection. Click **Play** or press **Enter** or **A / Cross** to repeat one. The timing bar uses your selected difficulty. Close with **Esc** or **B / Circle**.
+### Practice before you deploy
+
+Open **Controls** with **H** or **Y / Triangle** at the title or during a combat pause. Choose one of six cues with the left and right arrows or D-pad. Tap the displayed control as the marker enters cyan. You’ll see how early, late or close to the start of the window you were. The timing follows your chosen difficulty.
+
+- **Parry + riposte** has two cues. Tap **C** on the first. Wait for the impact, then tap **X** on the second. On the Pilot layout, use **LB / L1** followed by **RB / R1**.
+- Click **Play** or press **Enter** or **View / Create** to repeat. Close with **Esc** or **Menu / Options**. During practice, the combat buttons still guard, strike and dash.
 
 ### Set your counter timing
 
@@ -61,11 +68,13 @@ Choose **Assist**, **Standard** or **Expert** at deployment. Press **[** or **]*
 
 **Try an aerial cut.** In a giant fight, hold **W** to close in, press **3** to launch and use **R** to climb level with a wing. Roll alongside it. Keep holding **W**, press **2**, then immediately tap **X**. The heel jets slow your fall while the sword swings. Tap **X** again during each successful cut to chain up to three. Release **W** during the transformation to drift past instead.
 
+**Choose your exit during a riposte.** Press **1 / 2 / 3** or **D-pad left / up / right** while your blade is embedded. Your mech changes form as it pulls free. If you parry in midair, choose Jet to keep your altitude.
+
 ## Three districts, one machine
 
 **01 · Shiba, Tokyo** — Punch through the armored column in tank form. Get close to Gatebreaker without losing sight of the train.
 
-**02 · Shinjuku, Tokyo** — Carve between towers in hover skates, then dodge beneath Veil Ray. The residents behind Tower 04’s darkened windows need a way out.
+**02 · Shinjuku, Tokyo** — Carve between towers in hover skates, then dodge beneath Veil Ray. On the approach, the second guard fires a tether. Tap **Shift** on cyan to break it. Follow up immediately with **X** for a return strike that can repair **6 hull**. On the Pilot layout, use **LT / L2** to dash and **RB / R1** to strike.
 
 ![The skater reflects an incoming shot into Veil Ray’s flank above Shinjuku.](media/shinjuku.webp)
 
@@ -75,7 +84,7 @@ All seven relay gates are optional. Every gate you fly through grants **14 Flux*
 
 ![Two patrol boats flank the jet below Landmark Tower, Cosmo Clock 21 and the sail-shaped hotel in futuristic Yokohama.](media/yokohama.webp)
 
-![The jet banks hard and launches Starfall into the Regent’s approach.](media/jet.webp)
+![The pilot cuts an infected relay on the Regent and selects the jet for withdrawal.](media/jet.webp)
 
 ## Arsenal
 
@@ -151,13 +160,13 @@ Use a standard-mapped controller with a desktop browser. Press a button to wake 
 | **Tab** in Settings | Switch settings tabs |
 | **R** after defeat or during a combat pause | Retry from the last checkpoint |
 | **T** during a combat pause | Return to the title |
-| **G** | Enter or exit full screen. At the title, **Shift + Tab** focuses the button for **Enter** or **Space**. |
+| **G** | Enter or exit full screen. At the title or while paused, **Shift + Tab** focuses the button for **Enter** or **Space**. |
 | **M / V** | Toggle sound or reduced motion |
 | **B / I** | Toggle graphics quality or frame rate display |
 
 ## Browser notes
 
-Use a current desktop browser with WebGL 2, WebAssembly and hardware acceleration enabled. Tested in Chrome on macOS. The startup files total about **103 MB** before server compression. The first launch also prepares the graphics shaders. Click the game or press **Enter** to enable browser audio. Switching away during combat or an illustrated scene pauses the game. To resume, return to the tab and press **P**.
+Use a current desktop browser with WebGL 2, WebAssembly and hardware acceleration enabled. Tested in Chrome on macOS. The startup files total about **104 MB** before server compression. The first launch also prepares the graphics shaders. If downloads stop, check your connection and use **Reload**. Switching away during combat or an illustrated scene pauses the game. To resume, return to the tab and press **P**.
 
 On larger displays, Quality renders up to 1920 × 1080. Press **B** for Performance mode to lower effects and cap the 3D view at 1600 × 900. Adjust music, effects, voices, camera motion, captions and flight hints independently in **Settings**. Reloading returns to the title and resets the current run. Your settings, unlocked rematches and best times stay in this browser when local storage is available.
 
