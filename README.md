@@ -12,6 +12,18 @@ Click **Full screen** at the top of the game or press **G**. The button stays vi
 
 An emergency signal wakes the machines that built Tokyo and Yokohama. The Black Current has corrupted what they see. Pilot one transforming mech through three districts, break the damaged relays and give the machines a chance to finish the rescue.
 
+## Follow the rescue
+
+Watch the illustrated scenes between battles or replay the whole story from the title with **T** or **LB / L1**. The replay includes the calls from both Tokyo rescue sites. You can stop on a panel to read the caption. Resuming continues from the same moment in the dialogue.
+
+| During a scene | Keyboard | Controller |
+| --- | --- | --- |
+| Pause or resume | **P** | **Menu / Options** |
+| Advance one panel, or resume from pause | **Space** or **Enter** | **A / Cross** |
+| Skip to the action, or end the replay | **Backspace** | **B / Circle** |
+
+After a scene, release the fire button and press again to shoot. A held panel advance won’t fire your guns.
+
 ## Your first counter
 
 You can launch any district from the title. Shiba lets you practice defense against smaller machines. A timed guard returns a shot automatically. Against a melee strike, a timed guard opens a **RIPOSTE** window. Press **X** on the keyboard or **RB / R1** on the Pilot layout to strike back.
@@ -55,13 +67,13 @@ Choose **Assist**, **Standard** or **Expert** at deployment. Press **[** or **]*
 
 **02 · Shinjuku, Tokyo** — Carve between towers in hover skates, then dodge beneath Veil Ray. The residents behind Tower 04’s darkened windows need a way out.
 
-![Looking up at Veil Ray from the Shinjuku tower district in skater form.](media/shinjuku.webp)
+![The skater reflects an incoming shot into Veil Ray’s flank above Shinjuku.](media/shinjuku.webp)
 
 **03 · Minato Mirai, Yokohama** — Survive the **32-second flight** to reach the Regent. Then climb over it, dive under a sweeping arm and transform for a ground attack.
 
 All seven relay gates are optional. Every gate you fly through grants **14 Flux** and repairs **6 hull**, each capped at 100. Missing a gate can cost **14 hull**. Time a barrel roll as you pass it or let an active Barrier absorb the hit. Use **R / F** or the **right stick** to climb and dive throughout the flight and the fight.
 
-![A jet approaches the bay bridge, Landmark Tower, clock wheel and sail-shaped hotel in futuristic Yokohama.](media/yokohama.webp)
+![Two patrol boats flank the jet below Landmark Tower, Cosmo Clock 21 and the sail-shaped hotel in futuristic Yokohama.](media/yokohama.webp)
 
 ![The jet banks hard and launches Starfall into the Regent’s approach.](media/jet.webp)
 
@@ -123,7 +135,7 @@ Use a standard-mapped controller with a desktop browser. Press a button to wake 
 - Confirm with **A / Cross**. Use **B / Circle** to go back or skip an illustrated scene.
 - On the title, use **D-pad left / up / right** to choose a district. **Down** opens its unlocked rematch. **View / Create** toggles sound. **Y / Triangle** shows controls, **X / Square** opens settings, **LB / L1** replays the story and **RB / R1** opens the Arsenal.
 - In Settings use **LB / RB** or **L1 / R1** to switch tabs. Choose your layout, button icons, stick sensitivity, deadzone and flight inversion on the **Pilot / Difficulty** tab.
-- While paused, **D-pad Down** retries and **D-pad Up** returns to the title. Pause during a warning or a riposte to see your next action and the time remaining. Release held triggers and press again after resuming or reconnecting.
+- During a combat pause, **D-pad Down** retries and **D-pad Up** returns to the title. Pause during a warning or a riposte to see your next action and the time remaining. Release held triggers and press again after resuming or reconnecting.
 
 ## Mission controls
 
@@ -133,19 +145,19 @@ Use a standard-mapped controller with a desktop browser. Press a button to wake 
 | **Enter** | Deploy or continue |
 | **Space / Backspace** | Advance or skip an illustrated scene. Esc also skips outside fullscreen. |
 | **T** at the title | Replay the story |
-| **H / O / U** at the title or while paused | Controls, settings or 3D arsenal |
-| **P** | Pause or resume |
+| **H / O / U** at the title or during a combat pause | Controls, settings or 3D arsenal |
+| **P** | Pause or resume the fight or story |
 | **[ / ]** at deployment | Adjust counter timing |
 | **Tab** in Settings | Switch settings tabs |
-| **R** after defeat or while paused | Retry from the last checkpoint |
-| **T** while paused | Return to the title |
+| **R** after defeat or during a combat pause | Retry from the last checkpoint |
+| **T** during a combat pause | Return to the title |
 | **G** | Enter or exit full screen. At the title, **Shift + Tab** focuses the button for **Enter** or **Space**. |
 | **M / V** | Toggle sound or reduced motion |
 | **B / I** | Toggle graphics quality or frame rate display |
 
 ## Browser notes
 
-Use a current desktop browser with WebGL 2, WebAssembly and hardware acceleration enabled. Tested in Chrome on macOS. The startup files total about **94 MB** before server compression. The first launch also prepares the graphics shaders. Click the game or press **Enter** to enable browser audio. If you switch away during combat, the game pauses. Click the game and press **P** to resume.
+Use a current desktop browser with WebGL 2, WebAssembly and hardware acceleration enabled. Tested in Chrome on macOS. The startup files total about **103 MB** before server compression. The first launch also prepares the graphics shaders. Click the game or press **Enter** to enable browser audio. Switching away during combat or an illustrated scene pauses the game. To resume, return to the tab and press **P**.
 
 On larger displays, Quality renders up to 1920 × 1080. Press **B** for Performance mode to lower effects and cap the 3D view at 1600 × 900. Adjust music, effects, voices, camera motion, captions and flight hints independently in **Settings**. Reloading returns to the title and resets the current run. Your settings, unlocked rematches and best times stay in this browser when local storage is available.
 

@@ -319,8 +319,8 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
         document.addEventListener(prefix+'fullscreenerror',unavailable);
     }
     canvas.addEventListener('webglcontextlost', () => flash('Graphics interrupted. If the image stays frozen, reload the page.'));
-    const config = {"args":[],"executable":"index","fileSizes":{"index.pck":61198540,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[]};
-    const pack = 'index.pck?v=ec58e394764e7e89';
+    const config = {"args":[],"executable":"index","fileSizes":{"index.pck":70437792,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[]};
+    const pack = 'index.pck?v=8f12371d6491e05c';
     config.fileSizes[pack] = config.fileSizes['index.pck'];
     const engine = new Engine({...config, canvas, canvasResizePolicy:0, onProgress:progress});
     async function launch() {
