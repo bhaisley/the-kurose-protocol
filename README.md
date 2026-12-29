@@ -12,7 +12,7 @@ An emergency signal wakes the machines that built Tokyo and Yokohama. The Black 
 
 Select **Shiba** and press **Enter**. Steer with **A / D** and hold **Space** to fire. The opening run teaches you to return a shot and counter a strike. You can start any district directly from the title.
 
-**Watch the white marker move left.** Gold gives you advance warning. Act as the marker reaches the cyan strip and **NOW** lights up.
+**Watch the white marker move left.** Gold gives you advance warning. Act as the marker reaches the cyan strip and **NOW** lights up. Release the button between attempts. Holding guard through the warning starts recovery too soon.
 
 | Threat | Move |
 | --- | --- |
@@ -25,6 +25,10 @@ Select **Shiba** and press **Enter**. Steer with **A / D** and hold **Space** to
 
 Gunfire alone can’t unlock a relay. After a counter, look for **EXPOSED**. Fire a tank salvo into the opening or switch to skater mid-flight. The skater keeps your momentum and swings toward the target, letting you carve around the giant and cut into its flank.
 
+**Titan Rematch** unlocks as soon as you reach a giant. Select its district on the title screen and press **R** or **D-pad Down** to jump straight into the fight. Beat your best time while keeping your frame and the city intact.
+
+**Try an aerial cut.** In a giant fight, hold **W** to close in, press **3** to launch and use **R** to climb level with a wing. Roll alongside it. Keep holding **W**, press **2**, then immediately tap **X**. The heel jets slow your fall while the sword swings. Tap **X** again during each successful cut to chain up to three. Release **W** during the transformation to drift past instead.
+
 ## Three districts, one machine
 
 **01 · Shiba, Tokyo** — Punch through the armored column in tank form. Get close to Gatebreaker without losing sight of the train.
@@ -33,7 +37,9 @@ Gunfire alone can’t unlock a relay. After a counter, look for **EXPOSED**. Fir
 
 ![Looking up at Veil Ray from the Shinjuku tower district in skater form.](media/shinjuku.webp)
 
-**03 · Minato Mirai, Yokohama** — Thread the airborne relay gates beside the illuminated wheel. Climb over the Regent, dive under a sweeping arm and shift into a ground attack.
+**03 · Minato Mirai, Yokohama** — Survive the **32-second flight** to reach the Regent. Then climb over it, dive under a sweeping arm and transform for a ground attack.
+
+All seven relay gates are optional. Every gate you fly through grants **14 Flux** and repairs **6 hull**, each capped at 100. Missing a gate can cost **14 hull**. Time a barrel roll as you pass it or let an active Barrier absorb the hit. Use **R / F** or the **right stick** to climb and dive throughout the flight and the fight.
 
 ![A jet approaches the bay bridge, Landmark Tower, clock wheel and sail-shaped hotel in futuristic Yokohama.](media/yokohama.webp)
 
@@ -68,11 +74,11 @@ The approach locks you into **Tank** in Shiba, **Skater** in Shinjuku and **Jet*
 | **X** | Fire secondary weapon outside a riposte window |
 | **E** | Fire the equipped form’s special at full Flux |
 | **Tab** | Toggle target lock in the arena |
-| **Arrow keys** or right mouse drag | Turn the camera in the arena |
+| **← / →** or right mouse drag | Turn freely. Drag vertically to look up or down. Tap **Tab** to lock back on. |
 
 ## Gamepad
 
-Use a standard-mapped controller with a desktop browser. Click inside the game to enable audio, then press a D-pad direction to show controller prompts. On the title, **D-pad left / up / right** selects a district. **A** deploys and **B** skips an illustrated scene.
+Use a standard-mapped controller with a desktop browser. Click inside the game to enable audio, then press a D-pad direction to show controller prompts. On the title, **D-pad left / up / right** selects a district. **A** deploys, **D-pad Down** starts an unlocked rematch and **B** skips an illustrated scene.
 
 - **Left stick** steers and changes distance. **Right stick** turns and controls jet altitude. You can also climb or dive with the left stick on the flight approach.
 - Hold **A** or the **right trigger** to fire. Tap **B** to dash or roll. Time **LB** to reflect or parry, then press **Y** for a riposte.
@@ -97,9 +103,9 @@ Use a standard-mapped controller with a desktop browser. Click inside the game t
 
 ## Browser notes
 
-Use a current desktop browser with WebGL 2, WebAssembly and hardware acceleration enabled. Tested in Chrome on macOS. The first load downloads about **84 MB** and prepares the graphics shaders. Click the game or press **Enter** to enable browser audio. If you switch away during combat, the game pauses. Click the game and press **P** to resume.
+Use a current desktop browser with WebGL 2, WebAssembly and hardware acceleration enabled. Tested in Chrome on macOS. The startup files total about **92 MB** before server compression. The first launch also prepares the graphics shaders. Click the game or press **Enter** to enable browser audio. If you switch away during combat, the game pauses. Click the game and press **P** to resume.
 
-On larger displays, Quality renders up to 1920 × 1080. Press **B** for Performance mode to lower effects and cap the 3D view at 1600 × 900. Adjust music, effects, voices, camera motion, captions and flight hints independently in **Settings**. Settings use local browser storage when available. Reloading returns to the title and resets the run.
+On larger displays, Quality renders up to 1920 × 1080. Press **B** for Performance mode to lower effects and cap the 3D view at 1600 × 900. Adjust music, effects, voices, camera motion, captions and flight hints independently in **Settings**. Reloading returns to the title and resets the current run. Your settings, unlocked rematches and best times stay in this browser when local storage is available.
 
 This folder is a static Godot web build. To run a local copy, serve the folder over HTTP and open its root in your browser. Opening the HTML directly from disk will not load the game.
 
@@ -108,6 +114,3 @@ This folder is a static Godot web build. To run a local copy, serve the folder o
 Original game, city and machine designs. The illustrated scenes use original AI-generated artwork. The original score was generated locally in ComfyUI with [ACE Music](https://acemusic.ai) v1 Flash, [YuE2](https://github.com/movane/YuE2) and [MiniMax-Music3](https://huggingface.co/MiniMaxAI/MiniMax-Music3), then edited for play. English dialogue uses synthetic catalog voices from OpenAI Sound. The mechanical effects combine original synthesis with machine-generated foley from OpenAI Sound. No model weights are included.
 
 [Godot 4.8 and third-party notices](licenses/GODOT_NOTICES.txt) · [Emscripten](licenses/Emscripten.txt) · [musl](licenses/musl.txt) · [Oxanium](licenses/Oxanium.txt) · [IBM Plex Mono](licenses/Plex.txt) · [Barlow](licenses/Barlow.txt) · [Noto Sans JP, signage subset](licenses/NotoSansJP.txt)
-
-
-

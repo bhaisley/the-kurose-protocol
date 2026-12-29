@@ -124,7 +124,7 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
 <div class="jp" lang="ja">クロセ・プロトコル</div>
 <div class="link" id="connect">
 <div class="info"><span id="phase" aria-live="polite">Connecting</span><span id="percent"></span></div>
-<div id="rail" role="progressbar" aria-label="Game download" aria-valuemin="0" aria-valuemax="100"><span id="bar"></span></div>
+<div id="rail" role="progressbar" aria-label="Game startup" aria-valuemin="0" aria-valuemax="100"><span id="bar"></span></div>
 </div>
 <div id="fault" hidden><p role="alert" id="reason"></p><button id="retry">Reload</button></div>
 <aside id="drill">
@@ -146,6 +146,7 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
     const canvas = byId('canvas'), status = byId('status');
     let failed = false;
     const fail = message => {
+        if (failed) return;
         failed = true;
         byId('connect').hidden = true;
         byId('reason').textContent = message;
@@ -167,7 +168,7 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
     }
     const progress = (received, total) => {
         if (received <= 0 || total <= 0) return;
-        const pct = Math.min(100, Math.floor(100 * received / total));
+        const pct = Math.min(70, Math.floor(70 * received / total));
         byId('phase').textContent = 'Loading deployment';
         byId('percent').textContent = pct + '%';
         byId('bar').style.transform = 'scaleX(' + pct / 100 + ')';
@@ -211,17 +212,54 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
     document.addEventListener('fullscreenchange', resize);
     document.addEventListener('fullscreenerror', () => flash('Fullscreen is unavailable. Use the browser’s fullscreen command.'));
     canvas.addEventListener('webglcontextlost', () => flash('Graphics interrupted. If the image stays frozen, reload the page.'));
-    const config = {"args":[],"executable":"index","fileSizes":{"index.pck":51076196,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[]};
-    const pack = 'index.pck?v=e5af457f5e8008ca';
+    const config = {"args":[],"executable":"index","fileSizes":{"index.pck":59293172,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[]};
+    const pack = 'index.pck?v=ccb12c364a5b1383';
     config.fileSizes[pack] = config.fileSizes['index.pck'];
     const engine = new Engine({...config, canvas, canvasResizePolicy:0, onProgress:progress});
     async function launch() {
         await Promise.all([engine.init('index'), engine.preloadFile(pack, 'index.pck')]);
         progress(1,1);
-        byId('phase').textContent = 'Preparing flight systems';
-        byId('percent').textContent = 'Stand by';
-        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        await engine.start({args:['--main-pack','index.pck']});
+        byId('phase').textContent = 'Starting engine';
+        byId('percent').textContent = '70%';
+        let observer, watchdog, timedOut;
+        function refresh() {
+            clearTimeout(watchdog);
+            if (!document.hidden) watchdog = setTimeout(timedOut,45000);
+        }
+        const prepared = new Promise((resolve,reject) => {
+            timedOut = reject;
+            document.addEventListener('visibilitychange',refresh);
+            refresh();
+            const observe = () => {
+                const hit = /^The Kurose Protocol · (\d+)%$/.exec(document.title);
+                if (!hit) return;
+                refresh();
+                const step = Number(hit[1]);
+                const pct = Math.min(100,step);
+                const label = step < 85 ? 'Loading city assets' : step < 92 ? 'Linking systems' : 'Preparing flight systems';
+                if (byId('phase').textContent !== label) byId('phase').textContent = label;
+                byId('percent').textContent = pct + '%';
+                byId('bar').style.transform = 'scaleX(' + pct/100 + ')';
+                byId('rail').setAttribute('aria-valuenow',String(pct));
+                if (step >= 100) {
+                    observer.disconnect();
+                    document.title = 'The Kurose Protocol';
+                    if (step === 100) resolve();
+                    else reject();
+                }
+            };
+            observer = new MutationObserver(observe);
+            observer.observe(document.head,{childList:true,subtree:true,characterData:true});
+        });
+        try {
+            const start = new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+                .then(() => engine.start({args:['--main-pack','index.pck']}));
+            await Promise.all([start,prepared]);
+        } finally {
+            observer.disconnect();
+            document.removeEventListener('visibilitychange',refresh);
+            clearTimeout(watchdog);
+        }
         if (failed) return;
         requestAnimationFrame(() => requestAnimationFrame(() => {
             canvas.focus({preventScroll:true});
