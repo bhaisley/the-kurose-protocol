@@ -4,7 +4,7 @@ The conductor counts 86 people aboard evacuation train E86. The rescue machine h
 
 **[▶ Play in your browser](https://bhaisley.github.io/the-kurose-protocol/)** · Single player · Desktop keyboard or gamepad · English voices and captions
 
-**Quick start** · Select **Shiba** and press **Enter**. Steer with **A / D**, hold **Space** to fire and tap **C** on cyan to send the first shot back. On a gamepad, use **A** to deploy, **left stick** to steer, **RT** to fire and **LB** to reflect.
+**Quick start** · Select **Shiba** and press **Enter**. Steer with **A / D**, hold **Space** to fire and tap **C** on cyan to send the first shot back. On a controller, use **A / Cross** to deploy, **left stick** to steer, **RT / R2** to fire and **LB / L1** to reflect.
 
 Click **Full screen** at the top of the game or press **G**. The button stays visible through story scenes, combat and pause. Click **Exit full screen** or press **G** or **Esc** to return to the browser window.
 
@@ -14,9 +14,9 @@ An emergency signal wakes the machines that built Tokyo and Yokohama. The Black 
 
 ## Your first counter
 
-You can launch any district from the title. Shiba lets you practice defense against smaller machines. A timed guard returns a shot automatically. Against a melee strike, a timed guard opens a **RIPOSTE** window. Press **X** on the keyboard or **Y** on a gamepad to strike back.
+You can launch any district from the title. Shiba lets you practice defense against smaller machines. A timed guard returns a shot automatically. Against a melee strike, a timed guard opens a **RIPOSTE** window. Press **X** on the keyboard or **RB / R1** on the Pilot layout to strike back.
 
-**Watch the white marker move left.** Gold gives you advance warning. Act as the marker reaches the cyan strip and **NOW** lights up. Release the button between attempts. Holding guard through the warning starts recovery too soon.
+**Watch the white marker move left.** Gold gives you advance warning. Listen for a rising tone followed by a sharp cue. Act as the marker reaches the cyan strip and **NOW** lights up. Release the button between attempts. Holding guard through the warning starts recovery too soon.
 
 | Threat | Move |
 | --- | --- |
@@ -29,9 +29,23 @@ You can launch any district from the title. Shiba lets you practice defense agai
 | Winch sweep | Dash with **Shift** or deflect the hook with **C**. |
 | Black Current wall | Slip through the blue opening for full Flux. Climb over the wall or time a dash to escape. |
 
-Gunfire alone can’t unlock a relay. After a counter, look for **EXPOSED**. Fire a tank salvo into the opening or switch to skater mid-flight. The skater keeps your momentum and swings toward the target, letting you carve around the giant and cut into its flank.
+Keep firing through the warning. Your twin guns keep cycling as you move, guard and change forms. Fire can strip the armor, but the sealed core still needs a timed counter. After a counter, look for **EXPOSED**. Fire a tank salvo into the opening or switch to skater mid-flight. The skater keeps your momentum and swings toward the target, letting you carve around the giant and cut into its flank.
 
-**Titan Rematch** unlocks as soon as you reach a giant. Select its district on the title screen and press **R** or **D-pad Down** to jump straight into the fight. Beat your best time while keeping your frame and the city intact.
+**Learn the six sounds.** Open **Controls** with **H** or **Y / Triangle** at the title or while paused. Use the left and right arrows or D-pad to listen to each cue, from a reflect to a winch deflection. Click **Play** or press **Enter** or **A / Cross** to repeat one. The timing bar uses your selected difficulty. Close with **Esc** or **B / Circle**.
+
+### Set your counter timing
+
+Choose **Assist**, **Standard** or **Expert** at deployment. Press **[** or **]** on a keyboard, tap **LT / L2** on a controller, or click the difficulty. Assist gives you more time to react. All three require you to press the riposte button yourself.
+
+| Window | Assist | Standard | Expert |
+| --- | ---: | ---: | ---: |
+| Guard on the approach | 610 ms | 450 ms | 260 ms |
+| Guard against a giant | 540 ms | 365 ms | 210 ms |
+| Dash against a lance or tether | 490 ms | 320 ms | 190 ms |
+| Jet roll against missiles | 1.17 s | 1.02 s | 680 ms |
+| Riposte after a parry | 2.76 s | 2.18 s | 1.25 s |
+
+**Titan Rematch** unlocks as soon as you reach a giant. Select its district on the title screen and press **R** or **D-pad Down** to jump straight into the fight. Best times are tracked separately for each difficulty. Your older times stay in the archive and your rematches stay unlocked.
 
 **Try an aerial cut.** In a giant fight, hold **W** to close in, press **3** to launch and use **R** to climb level with a wing. Roll alongside it. Keep holding **W**, press **2**, then immediately tap **X**. The heel jets slow your fall while the sword swings. Tap **X** again during each successful cut to chain up to three. Release **W** during the transformation to drift past instead.
 
@@ -84,13 +98,32 @@ The approach locks you into **Tank** in Shiba, **Skater** in Shinjuku and **Jet*
 
 ## Gamepad
 
-Use a standard-mapped controller with a desktop browser. Click inside the game to enable audio, then press a D-pad direction to show controller prompts. On the title, **D-pad left / up / right** selects a district. **A** deploys, **D-pad Down** starts an unlocked rematch and **B** skips an illustrated scene.
+Use a standard-mapped controller with a desktop browser. Press a button to wake it. If the browser keeps audio muted, click the game once. The game uses the active controller’s name locally to choose icons. If they look wrong, set **Button icons** to **Xbox** or **DualSense** in Settings.
 
-- **Left stick** steers and changes distance. **Right stick** turns and controls jet altitude. You can also climb or dive with the left stick on the flight approach.
-- Hold **A** or the **right trigger** to fire. Tap **B** to dash or roll. Time **LB** to reflect or parry, then press **Y** for a riposte.
-- **Y** activates your secondary. **X** spends full Flux. **D-pad left / up / right** transforms into Tank, Skater or Jet. **RB** cycles forms.
-- **Back** toggles lock. **Start** pauses or resumes.
-- At the title, **LB** replays the story and **Y** opens controls. While paused, **Back** opens controls, **D-pad Down** retries and **D-pad Up** returns to the title. Pause during a warning or a riposte to see your next move and the time remaining.
+### Pilot layout
+
+| Action | Xbox | PlayStation |
+| --- | --- | --- |
+| Move, orbit or close in | Left stick | Left stick |
+| Turn, climb or dive | Right stick | Right stick |
+| Hold primary fire | RT | R2 |
+| Dash or barrel roll | LT or B | L2 or Circle |
+| Guard, reflect or parry | LB | L1 |
+| Secondary attack or riposte | RB or A | R1 or Cross |
+| Spend Flux | X | Square |
+| Cycle forms | Y or LS click | Triangle or L3 |
+| Tank, Skater or Jet | D-pad left, up or right | D-pad left, up or right |
+| Toggle lock | RS Click or View | R3 or Create |
+| Pause or resume | Menu | Options |
+
+**Classic** retains the earlier combat controls. Hold RT or A to fire. Tap B or LT to dodge, LB or LS click to guard, Y for the secondary attack or riposte, X for Flux and RB to cycle forms. Use the corresponding face buttons and shoulders on PlayStation.
+
+### Menus and story
+
+- Confirm with **A / Cross**. Use **B / Circle** to go back or skip an illustrated scene.
+- On the title, use **D-pad left / up / right** to choose a district. **Down** opens its unlocked rematch. **View / Create** toggles sound. **Y / Triangle** shows controls, **X / Square** opens settings, **LB / L1** replays the story and **RB / R1** opens the Arsenal.
+- In Settings use **LB / RB** or **L1 / R1** to switch tabs. Choose your layout, button icons, stick sensitivity, deadzone and flight inversion on the **Pilot / Difficulty** tab.
+- While paused, **D-pad Down** retries and **D-pad Up** returns to the title. Pause during a warning or a riposte to see your next action and the time remaining. Release held triggers and press again after resuming or reconnecting.
 
 ## Mission controls
 
@@ -102,6 +135,8 @@ Use a standard-mapped controller with a desktop browser. Click inside the game t
 | **T** at the title | Replay the story |
 | **H / O / U** at the title or while paused | Controls, settings or 3D arsenal |
 | **P** | Pause or resume |
+| **[ / ]** at deployment | Adjust counter timing |
+| **Tab** in Settings | Switch settings tabs |
 | **R** after defeat or while paused | Retry from the last checkpoint |
 | **T** while paused | Return to the title |
 | **G** | Enter or exit full screen. At the title, **Shift + Tab** focuses the button for **Enter** or **Space**. |
@@ -110,7 +145,7 @@ Use a standard-mapped controller with a desktop browser. Click inside the game t
 
 ## Browser notes
 
-Use a current desktop browser with WebGL 2, WebAssembly and hardware acceleration enabled. Tested in Chrome on macOS. The startup files total about **93 MB** before server compression. The first launch also prepares the graphics shaders. Click the game or press **Enter** to enable browser audio. If you switch away during combat, the game pauses. Click the game and press **P** to resume.
+Use a current desktop browser with WebGL 2, WebAssembly and hardware acceleration enabled. Tested in Chrome on macOS. The startup files total about **94 MB** before server compression. The first launch also prepares the graphics shaders. Click the game or press **Enter** to enable browser audio. If you switch away during combat, the game pauses. Click the game and press **P** to resume.
 
 On larger displays, Quality renders up to 1920 × 1080. Press **B** for Performance mode to lower effects and cap the 3D view at 1600 × 900. Adjust music, effects, voices, camera motion, captions and flight hints independently in **Settings**. Reloading returns to the title and resets the current run. Your settings, unlocked rematches and best times stay in this browser when local storage is available.
 

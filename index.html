@@ -158,7 +158,7 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
 <strong>First defense &nbsp; / &nbsp; Timing example</strong>
 <div id="lesson" aria-hidden="true"><span class="key">C</span><b>REFLECT</b><span class="cue"><span>WAIT</span><span>NOW</span></span>
 <span id="stripe"><i></i><u></u></span></div>
-<p>Tap <b>C</b> or <b>LB</b> as the white marker reaches cyan.</p>
+<p>Tap <b>C</b>, <b>LB</b> or <b>L1</b> as the marker reaches cyan.</p>
 </aside>
 </main>
 <footer><b>Emergency deployment</b> Shiba <i></i> Shinjuku <i></i> Minato Mirai</footer>
@@ -201,6 +201,18 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
         fail('Please use a current desktop browser with WebGL 2, WebAssembly and hardware acceleration enabled.');
         return;
     }
+    // The engine reports "Standard Gamepad Mapping" for multiple families.
+    // Classify the connected slot locally and expose only an icon choice.
+    Object.defineProperty(window,'kurosePadSony',{value:(index)=>{
+        if (!Number.isSafeInteger(index) || index < 0) return false;
+        try {
+            const pad = navigator.getGamepads?.()[index];
+            if (!pad?.connected || pad.index !== index) return false;
+            return /dual[ -]?(?:sense|shock)|play[ -]?station|\bsony\b|\b054c\b|^wireless controller(?:$| \()/i.test(pad.id);
+        } catch {
+            return false;
+        }
+    }});
     const progress = (received, total) => {
         if (received <= 0 || total <= 0) return;
         const pct = Math.min(70, Math.floor(70 * received / total));
@@ -307,8 +319,8 @@ header>span>span{display:block;font:600 .88em Readout,monospace;color:var(--ice)
         document.addEventListener(prefix+'fullscreenerror',unavailable);
     }
     canvas.addEventListener('webglcontextlost', () => flash('Graphics interrupted. If the image stays frozen, reload the page.'));
-    const config = {"args":[],"executable":"index","fileSizes":{"index.pck":60504288,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[]};
-    const pack = 'index.pck?v=e51b46d91cecc3b8';
+    const config = {"args":[],"executable":"index","fileSizes":{"index.pck":61198540,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[]};
+    const pack = 'index.pck?v=ec58e394764e7e89';
     config.fileSizes[pack] = config.fileSizes['index.pck'];
     const engine = new Engine({...config, canvas, canvasResizePolicy:0, onProgress:progress});
     async function launch() {
