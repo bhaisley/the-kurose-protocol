@@ -76,15 +76,15 @@ Choose **Assist**, **Standard** or **Expert** at deployment. Press **[** or **]*
 
 **02 · Shinjuku, Tokyo** — Carve between towers in hover skates, then dodge beneath Veil Ray. On the approach, the second guard fires a tether. Tap **Shift** on cyan to break it. Follow up immediately with **X** for a return strike that can repair **6 hull**. On the Pilot layout, use **LT / L2** to dash and **RB / R1** to strike.
 
-![The skater dashes past a red interceptor on the Shinjuku approach with a 30-link chain running.](media/shinjuku.webp)
+![The skater cuts a tether with a perfect dodge on the Shinjuku approach, 35 links into a chain.](media/shinjuku.webp)
 
 **03 · Minato Mirai, Yokohama** — Survive the **32-second flight** to reach the Regent. Then climb over it, dive under a sweeping arm and transform for a ground attack.
 
 All seven relay gates are optional. Every gate you fly through grants **14 Flux** and repairs **6 hull**, each capped at 100. Missing a gate can cost **14 hull**. Time a barrel roll as you pass it or let an active Barrier absorb the hit. Use **R / F** or the **right stick** to climb and dive throughout the flight and the fight.
 
-![The Regent raises the Black Current wall over Minato Mirai. A blue opening marks the way through.](media/yokohama.webp)
+![The skater drives a blade into the Regent’s last relay during a riposte.](media/yokohama.webp)
 
-![The jet banks away from the Regent as an air sweep closes in over Minato Mirai.](media/jet.webp)
+![The jet fires on the Regent’s shoulder relay over Minato Mirai.](media/jet.webp)
 
 **04 · Wind Tower, Tokyo Bay** — Run the flooded tunnel under the bay. Halfway along, **Unit Zero** is waiting: a mech built before yours, with no one inside. It changes form as often as you do. Reflect, parry and dodge to strip its three armor plates. If it beats you, you restart at the duel. Once you win, you never have to fight it again on that run.
 
@@ -92,7 +92,7 @@ All seven relay gates are optional. Every gate you fly through grants **14 Flux*
 
 Outside, in the typhoon, **Undertow** climbs out of the shaft. It has three relays. After the first one breaks it starts the **MAELSTROM**: walls of water sweep around the island. Climb over them in Jet, run in the same direction, or tap **Shift** as one reaches you. Break the relays and the giants you spared come back to help.
 
-![The tank fires on Undertow’s exposed relay in the storm at the Wind Tower.](media/undertow.webp)
+![The tank trades fire with Undertow in the storm at the Wind Tower as a dodge cue closes in.](media/undertow.webp)
 
 ## Arsenal
 
