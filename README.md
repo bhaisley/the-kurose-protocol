@@ -10,9 +10,9 @@ If you use a controller and see **Enable audio**, click it once for music, speec
 
 Click **Full screen** at the top of the game or press **G**. The button stays visible through story scenes, combat and pause. Click **Exit full screen** or press **G** or **Esc** to return to the browser window.
 
-[![Lightning splits the sky behind Gatebreaker as the tank holds its line in Shiba. Play The Kurose Protocol.](media/shiba.webp)](https://bhaisley.github.io/the-kurose-protocol/)
+[![Gatebreaker slams the ground in Shiba with evacuation train E86 in its other hand. Play The Kurose Protocol.](media/shiba.webp)](https://bhaisley.github.io/the-kurose-protocol/)
 
-An emergency signal wakes the machines that built Tokyo and Yokohama. The Black Current has corrupted what they see. Pilot one transforming mech through three districts, break the damaged relays and give the machines a chance to finish the rescue.
+An emergency signal wakes the machines that built Tokyo and Yokohama. The Black Current has corrupted what they see. Pilot one transforming mech through four districts, break the damaged relays and give the machines a chance to finish the rescue. Then go under Tokyo Bay for the one person nobody counted.
 
 ## Follow the rescue
 
@@ -64,19 +64,19 @@ Choose **Assist**, **Standard** or **Expert** at deployment. Press **[** or **]*
 | Jet roll against missiles | 1.17 s | 1.02 s | 680 ms |
 | Riposte after a parry | 2.76 s | 2.18 s | 1.25 s |
 
-**Titan Rematch** unlocks as soon as you reach a giant. Select its district on the title screen and press **R** or **D-pad Down** to jump straight into the fight. Best times and high scores are tracked separately for each difficulty. SURGE changed the pace of every fight, so best times start fresh with this version. Your older times stay in the archive and your rematches stay unlocked.
+**Titan Rematch** unlocks as soon as you reach a giant. Select its district on the title screen and press **R** or **D-pad Down** to jump straight into the fight. Best times and high scores are tracked separately for each difficulty. Your records and unlocked rematches carry over from the last version. Times from before SURGE stay in the archive.
 
 **Try an aerial cut.** In a giant fight, hold **W** to close in, press **3** to launch and use **R** to climb level with a wing. Roll alongside it. Keep holding **W**, press **2**, then immediately tap **X**. The heel jets slow your fall while the sword swings. Tap **X** again during each successful cut to chain up to three. Release **W** during the transformation to drift past instead.
 
 **Choose your exit during a riposte.** Press **1 / 2 / 3** or **D-pad left / up / right** while your blade is embedded. Your mech changes form as it pulls free. If you parry in midair, choose Jet to keep your altitude.
 
-## Three districts, one machine
+## Four districts, one machine
 
 **01 · Shiba, Tokyo** — Punch through the armored column in tank form. Get close to Gatebreaker without losing sight of the train.
 
 **02 · Shinjuku, Tokyo** — Carve between towers in hover skates, then dodge beneath Veil Ray. On the approach, the second guard fires a tether. Tap **Shift** on cyan to break it. Follow up immediately with **X** for a return strike that can repair **6 hull**. On the Pilot layout, use **LT / L2** to dash and **RB / R1** to strike.
 
-![The skater slips a pair of plasma beams on the Shinjuku approach with a 33-link chain running.](media/shinjuku.webp)
+![The skater dashes past a red interceptor on the Shinjuku approach with a 30-link chain running.](media/shinjuku.webp)
 
 **03 · Minato Mirai, Yokohama** — Survive the **32-second flight** to reach the Regent. Then climb over it, dive under a sweeping arm and transform for a ground attack.
 
@@ -84,7 +84,15 @@ All seven relay gates are optional. Every gate you fly through grants **14 Flux*
 
 ![The Regent raises the Black Current wall over Minato Mirai. A blue opening marks the way through.](media/yokohama.webp)
 
-![The pilot drives a blade into an infected relay on the Regent during a riposte.](media/jet.webp)
+![The jet banks away from the Regent as an air sweep closes in over Minato Mirai.](media/jet.webp)
+
+**04 · Wind Tower, Tokyo Bay** — Run the flooded tunnel under the bay. Halfway along, **Unit Zero** is waiting: a mech built before yours, with no one inside. It changes form as often as you do. Reflect, parry and dodge to strip its three armor plates. If it beats you, you restart at the duel. Once you win, you never have to fight it again on that run.
+
+![Unit Zero swings its blade in the tunnel under Tokyo Bay as the pilot times a parry.](media/unitzero.webp)
+
+Outside, in the typhoon, **Undertow** climbs out of the shaft. It has three relays. After the first one breaks it starts the **MAELSTROM**: walls of water sweep around the island. Climb over them in Jet, run in the same direction, or tap **Shift** as one reaches you. Break the relays and the giants you spared come back to help.
+
+![The tank fires on Undertow’s exposed relay in the storm at the Wind Tower.](media/undertow.webp)
 
 ## Arsenal
 
@@ -119,7 +127,7 @@ Each rescue report shows your score and a grade from **C** to **S**. Remaining h
 
 ## Flight controls
 
-The approach locks you into **Tank** in Shiba, **Skater** in Shinjuku and **Jet** in Minato Mirai. **Transform freely once the giant arrives.**
+The approach locks you into **Tank** in Shiba, **Skater** in Shinjuku and **Jet** in Minato Mirai. **Transform freely once the giant arrives.** Under Tokyo Bay you can transform from the start.
 
 | Input | Action |
 | --- | --- |
@@ -161,7 +169,7 @@ Use a standard-mapped controller with a desktop browser. Press a button to wake 
 ### Menus and story
 
 - Confirm with **A / Cross**. Use **B / Circle** to go back or skip an illustrated scene.
-- On the title, use **D-pad left / up / right** to choose a district. **Down** opens its unlocked rematch. **View / Create** toggles sound. **Y / Triangle** shows controls, **X / Square** opens settings, **LB / L1** replays the story and **RB / R1** opens the Arsenal.
+- On the title, use **D-pad left / right** to choose a district. **Down** opens its unlocked rematch. **View / Create** toggles sound. **Y / Triangle** shows controls, **X / Square** opens settings, **LB / L1** replays the story and **RB / R1** opens the Arsenal.
 - In Settings use **LB / RB** or **L1 / R1** to switch tabs. Choose your layout, button icons, stick sensitivity, deadzone and flight inversion on the **Pilot / Difficulty** tab.
 - During a combat pause, **D-pad Down** retries and **D-pad Up** returns to the title. Pause during a warning or a riposte to see your next action and the time remaining. Release held triggers and press again after resuming or reconnecting.
 
@@ -169,7 +177,7 @@ Use a standard-mapped controller with a desktop browser. Press a button to wake 
 
 | Input | Action |
 | --- | --- |
-| **← / →** or **1 / 2 / 3** | Select a district at the title |
+| **← / →** or **1 / 2 / 3 / 4** | Select a district at the title |
 | **Enter** | Deploy or continue |
 | **Space / Backspace** | Advance or skip an illustrated scene. Esc also skips outside fullscreen. |
 | **T** at the title | Replay the story |
@@ -185,7 +193,7 @@ Use a standard-mapped controller with a desktop browser. Press a button to wake 
 
 ## Browser notes
 
-Use a current desktop browser with WebGL 2, WebAssembly and hardware acceleration enabled. Tested in Chrome on macOS. The startup files total about **104 MB** before server compression. The first launch also prepares the graphics shaders. If downloads stop, check your connection and use **Reload**. Switching away during combat or an illustrated scene pauses the game. To resume, return to the tab and press **P**.
+Use a current desktop browser with WebGL 2, WebAssembly and hardware acceleration enabled. Tested in Chrome on macOS. The startup files total about **120 MB** before server compression. The first launch also prepares the graphics shaders. If downloads stop, check your connection and use **Reload**. Switching away during combat or an illustrated scene pauses the game. To resume, return to the tab and press **P**.
 
 On larger displays, Quality renders up to 1920 × 1080. Press **B** for Performance mode to lower effects and cap the 3D view at 1600 × 900. Adjust music, effects, voices, camera motion, captions and flight hints independently in **Settings**. Reloading returns to the title and resets the current run. Your settings, unlocked rematches and best times stay in this browser when local storage is available.
 
@@ -195,6 +203,6 @@ This folder is a static Godot web build. To run a local copy, serve the folder o
 
 ## Credits
 
-Original game, city and machine designs. The illustrated scenes use original AI-generated artwork. The original score was generated locally in ComfyUI with [ACE Music](https://acemusic.ai) v1 Flash, [YuE2](https://github.com/movane/YuE2) and [MiniMax-Music3](https://huggingface.co/MiniMaxAI/MiniMax-Music3), then edited for play. English dialogue uses synthetic catalog voices from OpenAI Sound. The mechanical effects combine original synthesis with machine-generated foley from OpenAI Sound. No model weights are included.
+Original game, city and machine designs. The illustrated scenes use original AI-generated artwork. The original score was generated locally in ComfyUI with [ACE Music](https://acemusic.ai) v1 Flash, [YuE2](https://github.com/movane/YuE2) and [MiniMax-Music3](https://huggingface.co/MiniMaxAI/MiniMax-Music3), then edited for play. The two Wind Tower tracks come from OpenAI Sound. English dialogue uses synthetic catalog voices from OpenAI Sound. The mechanical effects combine original synthesis with machine-generated foley from OpenAI Sound. No model weights are included.
 
 [Godot 4.8 and third-party notices](licenses/GODOT_NOTICES.txt) · [Emscripten](licenses/Emscripten.txt) · [musl](licenses/musl.txt) · [Oxanium](licenses/Oxanium.txt) · [IBM Plex Mono](licenses/Plex.txt) · [Barlow](licenses/Barlow.txt) · [Noto Sans JP, signage subset](licenses/NotoSansJP.txt)
