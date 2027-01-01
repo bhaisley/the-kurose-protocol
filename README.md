@@ -10,7 +10,7 @@ If you use a controller and see **Enable audio**, click it once for music, speec
 
 Click **Full screen** at the top of the game or press **G**. The button stays visible through story scenes, combat and pause. Click **Exit full screen** or press **G** or **Esc** to return to the browser window.
 
-[![A tank confronts Gatebreaker in Shiba as the giant holds E86 beside the elevated line. Play The Kurose Protocol.](media/shiba.webp)](https://bhaisley.github.io/the-kurose-protocol/)
+[![Lightning splits the sky behind Gatebreaker as the tank holds its line in Shiba. Play The Kurose Protocol.](media/shiba.webp)](https://bhaisley.github.io/the-kurose-protocol/)
 
 An emergency signal wakes the machines that built Tokyo and Yokohama. The Black Current has corrupted what they see. Pilot one transforming mech through three districts, break the damaged relays and give the machines a chance to finish the rescue.
 
@@ -64,7 +64,7 @@ Choose **Assist**, **Standard** or **Expert** at deployment. Press **[** or **]*
 | Jet roll against missiles | 1.17 s | 1.02 s | 680 ms |
 | Riposte after a parry | 2.76 s | 2.18 s | 1.25 s |
 
-**Titan Rematch** unlocks as soon as you reach a giant. Select its district on the title screen and press **R** or **D-pad Down** to jump straight into the fight. Best times are tracked separately for each difficulty. Your older times stay in the archive and your rematches stay unlocked.
+**Titan Rematch** unlocks as soon as you reach a giant. Select its district on the title screen and press **R** or **D-pad Down** to jump straight into the fight. Best times and high scores are tracked separately for each difficulty. SURGE changed the pace of every fight, so best times start fresh with this version. Your older times stay in the archive and your rematches stay unlocked.
 
 **Try an aerial cut.** In a giant fight, hold **W** to close in, press **3** to launch and use **R** to climb level with a wing. Roll alongside it. Keep holding **W**, press **2**, then immediately tap **X**. The heel jets slow your fall while the sword swings. Tap **X** again during each successful cut to chain up to three. Release **W** during the transformation to drift past instead.
 
@@ -76,15 +76,15 @@ Choose **Assist**, **Standard** or **Expert** at deployment. Press **[** or **]*
 
 **02 · Shinjuku, Tokyo** — Carve between towers in hover skates, then dodge beneath Veil Ray. On the approach, the second guard fires a tether. Tap **Shift** on cyan to break it. Follow up immediately with **X** for a return strike that can repair **6 hull**. On the Pilot layout, use **LT / L2** to dash and **RB / R1** to strike.
 
-![The skater reflects an incoming shot into Veil Ray’s flank above Shinjuku.](media/shinjuku.webp)
+![The skater slips a pair of plasma beams on the Shinjuku approach with a 33-link chain running.](media/shinjuku.webp)
 
 **03 · Minato Mirai, Yokohama** — Survive the **32-second flight** to reach the Regent. Then climb over it, dive under a sweeping arm and transform for a ground attack.
 
 All seven relay gates are optional. Every gate you fly through grants **14 Flux** and repairs **6 hull**, each capped at 100. Missing a gate can cost **14 hull**. Time a barrel roll as you pass it or let an active Barrier absorb the hit. Use **R / F** or the **right stick** to climb and dive throughout the flight and the fight.
 
-![Two patrol boats flank the jet below Landmark Tower, Cosmo Clock 21 and the sail-shaped hotel in futuristic Yokohama.](media/yokohama.webp)
+![The Regent raises the Black Current wall over Minato Mirai. A blue opening marks the way through.](media/yokohama.webp)
 
-![The pilot cuts an infected relay on the Regent and selects the jet for withdrawal.](media/jet.webp)
+![The pilot drives a blade into an infected relay on the Regent during a riposte.](media/jet.webp)
 
 ## Arsenal
 
@@ -97,6 +97,25 @@ Press **U** on the title or pause screen to inspect all three loadouts. Choose *
 | Jet | **Seekers** track several targets with 12 missiles. Roll away as they close. | **Starfall** launches two waves of twelve missiles. |
 
 **Fly, drive or skate through supply cells.** Green Repair restores 22 hull and 15 Flux. Gold Overdrive adds 32% damage for seven seconds. Blue Barrier blocks one ordinary hit within twelve seconds. A relay counter still needs your timing.
+
+## Chain, score and SURGE
+
+Every clean action adds links to your **resonance chain**: shooting down a drone, slipping an attack, landing a guard or riposte, flying a gate, breaking a relay. Longer chains multiply your score and add bonus Flux.
+
+| Links | Multiplier |
+| ---: | ---: |
+| 0 | ×1 |
+| 6 | ×2 |
+| 15 | ×3 |
+| 28 | ×4 |
+| 45 | ×5 |
+
+- **Keep it moving.** The bar under the multiplier shows the time left. Let it run out and you drop one tier. Take damage and you drop two.
+- **SURGE.** Build 18 links to ignite seven seconds of charged fire with faster secondary weapons. A perfect counter is the quickest way there.
+- **Arcing kills.** A destroyed drone throws lightning into others close by. Thin out a cluster and the last shot can clear the rest.
+- **Supply couriers.** Some drones carry a supply cell. Shoot one down to release it.
+
+Each rescue report shows your score and a grade from **C** to **S**. Remaining hull, a fast clear and a run without retries all add to the total. Prefer a calmer picture? Press **V** to reduce camera motion, shake and flashes, or **B** for the faster rendering preset.
 
 ## Flight controls
 
